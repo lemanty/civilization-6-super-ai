@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "experiment": "demo-defense-v1",
+  "state": {
+    "turn": 22,
+    "population": 4,
+    "production_per_turn": 7,
+    "visible_enemy_units": 2
+  },
+  "candidates": [
+    {
+      "action": "UNIT_SETTLER",
+      "turns": 8
+    },
+    {
+      "action": "UNIT_SLINGER",
+      "turns": 4
+    }
+  ]
+}
