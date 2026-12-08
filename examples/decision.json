@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "experiment": "demo-defense-v1",
   "state": {
     "turn": 22,
@@ -16,5 +16,6 @@
       "action": "UNIT_SLINGER",
       "turns": 4
     }
-  ]
+  ],
+  "game_speed": "GAMESPEED_ONLINE"
 }

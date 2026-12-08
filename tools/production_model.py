@@ -12,7 +12,16 @@ import xgboost as xgb
 
 
 STATE = ("turn", "population", "production_per_turn", "visible_enemy_units")
-VERSION = 1
+VERSION = 2
+GAME_SPEED = "GAMESPEED_ONLINE"
+HORSE_RUSH = "online-horse-rush-v1"
+HORSE_STATE = ("horseback_riding", "maneuver_active", "magnus_established", "mining",
+               "horse_stock", "horse_cost", "reachable_woods", "builder_charges_ready",
+               "fielded_horsemen")
+
+
+def state_fields(record):
+    return STATE + HORSE_STATE if record["experiment"] == HORSE_RUSH else STATE
 
 
 def require(condition, message):
@@ -35,8 +44,12 @@ def number(value, field):
 def validate(record, training):
     require(type(record["version"]) is int and record["version"] == VERSION, "unsupported version")
     text_field(record, "experiment")
-    for field in STATE:
+    require(record.get("game_speed") == GAME_SPEED, "requires verified GAMESPEED_ONLINE")
+    for field in state_fields(record):
         number(record["state"][field], field)
+    if record["experiment"] == HORSE_RUSH:
+        for field in HORSE_STATE[:4]:
+            require(record["state"][field] in (0, 1), f"{field}: expected 0 or 1")
     candidates = record["candidates"]
     require(isinstance(candidates, list) and candidates, "empty legal candidate list")
     names = set()
@@ -78,7 +91,7 @@ def read_records(path):
 
 
 def vector(record, item, actions):
-    return [record["state"][f] for f in STATE] + [item["turns"]] + [
+    return [record["state"][f] for f in state_fields(record)] + [item["turns"]] + [
         int(item["action"] == action) for action in actions]
 
 
@@ -118,7 +131,7 @@ def train(args):
                        "nthread": 2, "seed": args.seed, "max_depth": 3, "eta": 0.1},
                       xgb.DMatrix(np.asarray(x), label=y), num_boost_round=48)
     first = records[0]
-    model.set_attr(schema_version=str(VERSION), actions=json.dumps(actions), source=first["source"],
+    model.set_attr(game_speed=GAME_SPEED, schema_version=str(VERSION), actions=json.dumps(actions), source=first["source"],
                    experiment=first["experiment"])
     vx, vy = matrix(val_rows, actions)
     brier = None
@@ -135,7 +148,7 @@ def train(args):
                 best = rank(model, r, actions)[0]["action"]
                 correct += next(i["result"] for i in opts if i["action"] == best)
                 decisive += 1
-    report = {"experiment": first["experiment"], "source": first["source"], "seed": args.seed,
+    report = {"game_speed": GAME_SPEED, "state_fields": state_fields(first), "experiment": first["experiment"], "source": first["source"], "seed": args.seed,
               "data_sha256": hashlib.sha256(args.input.read_bytes()).hexdigest(),
               "train_maps": sorted(set(maps) - val_maps), "validation_maps": sorted(val_maps),
               "train_labeled": len(y), "validation_scored": len(vy),
@@ -155,6 +168,7 @@ def predict(args):
     model = xgb.Booster()
     model.load_model(args.model)
     require(model.attr("schema_version") == str(VERSION), "incompatible model")
+    require(model.attr("game_speed") == GAME_SPEED, "model speed mismatch")
     require(model.attr("experiment") == record["experiment"], "experiment mismatch")
     actions = json.loads(model.attr("actions"))
     ranked = rank(model, record, actions)

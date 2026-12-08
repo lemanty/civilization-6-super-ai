@@ -100,6 +100,13 @@ return tostring(queue:CurrentlyBuilding())
 
 def check(stream, enqueue):
     states = discover(stream)
+    speed = query(stream, states["GameCore_Tuner"], """
+local row = GameInfo.GameSpeeds[Game.GetGameSpeedType()]
+return row and row.GameSpeedType or "UNKNOWN"
+""")
+    print(f"游戏速度 {speed}")
+    if speed != "GAMESPEED_ONLINE":
+        raise RuntimeError("请载入联机速度（Online）的单人训练存档")
     values = query(stream, states["InGame"], CAPITAL + SNAPSHOT).split("|", 8)
     player, turn, city, population, x, y, size, current = map(int, values[:8])
     print(f"回合 {turn} | 首都 {values[8]} | 城市 ID {city} | 人口 {population} | 坐标 ({x}, {y})")
