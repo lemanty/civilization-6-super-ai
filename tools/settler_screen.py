@@ -53,6 +53,17 @@ def rank(state, cost):
     return answers
 
 
+def screen_snapshot(e, founded, cost):
+    choices = rank(e, cost)
+    if len(choices)<2 or choices[0]["policy"]!="food_first":
+        return None
+    base, *challengers = choices
+    best = min(challengers, key=lambda c: (c["settler_eta"][1], c["settler_eta"][0]))
+    return dict(slot=e["slot"],sha=e["sha"],map_id=e["map_id"],xy=[founded["x"],founded["y"]],
+                     baseline=base,challenger=best,candidates=choices,
+                     selected=best["settler_eta"][1] < base["settler_eta"][1])
+
+
 def build(log, cost):
     jobs = {}
     founded = None
@@ -70,14 +81,9 @@ def build(log, cost):
             key = e["sha"]
             if key in jobs:
                 continue
-            choices = rank(e, cost)
-            if len(choices)<2 or choices[0]["policy"]!="food_first":
-                continue
-            base, *challengers = choices
-            best = min(challengers, key=lambda c: (c["settler_eta"][1], c["settler_eta"][0]))
-            jobs[key] = dict(slot=e["slot"],sha=key,map_id=e["map_id"],xy=[founded["x"],founded["y"]],
-                             baseline=base,challenger=best,candidates=choices,
-                             selected=best["settler_eta"][1] < base["settler_eta"][1])
+            job = screen_snapshot(e, founded, cost)
+            if job:
+                jobs[key] = job
     plan = dict(version=1, settler_cost=cost, jobs=list(jobs.values()))
     plan["id"] = hashlib.sha256(json.dumps(plan,sort_keys=True).encode()).hexdigest()[:16]
     return plan
