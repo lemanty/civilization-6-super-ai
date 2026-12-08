@@ -1,0 +1,15 @@
+{
+  "version": "opening-development-v1",
+  "metrics": {
+    "production_per_turn": [20, 30],
+    "science_per_turn": [12, 20],
+    "technologies": [8, 15],
+    "culture_per_turn": [9, 15],
+    "civics": [6, 10],
+    "net_gold_per_turn": [8, 15],
+    "treasury": [4, 150],
+    "land_tiles": [15, 40],
+    "population": [8, 12],
+    "capital_held": [10, 1]
+  }
+}

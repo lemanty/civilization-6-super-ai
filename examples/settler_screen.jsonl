@@ -1,0 +1,3 @@
+{"sha": "demo", "slot": "example", "map_id": "1/2", "mode": "in_place", "turn": 1, "stage": "loading"}
+{"sha": "demo", "slot": "example", "map_id": "1/2", "mode": "in_place", "turn": 1, "stage": "founded", "x": 2, "y": 3}
+{"sha": "demo", "slot": "example", "map_id": "1/2", "mode": "in_place", "turn": 1, "stage": "citizen_snapshot", "population": 1, "growth_turns": 3, "food_yield": 5, "production_yield": 1, "tiles": [{"id": 0, "capacity": 1, "locked": 0, "workers": 0, "food": 0, "production": 3}, {"id": 1, "capacity": 1, "locked": 0, "workers": 1, "food": 3, "production": 0}, {"id": 2, "capacity": 1, "locked": 0, "workers": 0, "food": 2, "production": 1}]}

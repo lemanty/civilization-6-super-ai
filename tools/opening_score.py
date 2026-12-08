@@ -1,0 +1,63 @@
+"""Read an atomic empire snapshot and calculate a reproducible development score."""
+import json
+import math
+from pathlib import Path
+
+from paris_pair_test import read_state
+
+RULES = json.loads(Path(__file__).with_name("opening_weights.json").read_text())
+QUERY = """
+local p=Players[0]
+local treasury=p:GetTreasury()
+local production,pop,capital,land,civics=0,0,0,0,0
+for _,c in p:GetCities():Members() do
+    production=production+c:GetYield(YieldTypes.PRODUCTION)
+    pop=pop+c:GetPopulation()
+    if c:GetX()==65 and c:GetY()==37 then capital=1 end
+end
+for c in GameInfo.Civics() do
+    if p:GetCulture():HasCivic(c.Index) then civics=civics+1 end
+end
+for i=0,Map.GetPlotCount()-1 do
+    local plot=Map.GetPlotByIndex(i)
+    if plot:GetOwner()==0 and not plot:IsWater() then land=land+1 end
+end
+return table.concat({Game.GetCurrentGameTurn(),MapConfiguration.GetValue("RANDOM_SEED"),
+    tostring(AutoplayManager.IsActive()),production,p:GetTechs():GetScienceYield(),
+    p:GetStats():GetNumTechsResearched(),p:GetCulture():GetCultureYield(),civics,
+    treasury:GetGoldYield()-treasury:GetTotalMaintenance(),treasury:GetGoldBalance(),
+    land,pop,capital},"|")
+"""
+FIELDS=("production_per_turn","science_per_turn","technologies","culture_per_turn","civics",
+        "net_gold_per_turn","treasury","land_tiles","population","capital_held")
+
+
+def score(raw):
+    rules=RULES["metrics"]
+    if sum(weight for weight,scale in rules.values())!=100 or rules.keys()!=raw.keys():
+        raise ValueError("Invalid metric weights or observations")
+    points={}
+    for name,(weight,scale) in rules.items():
+        x=raw[name]
+        if not math.isfinite(x) or scale<=0:
+            raise ValueError(name)
+        if name=="capital_held":
+            fraction=x
+        elif name=="net_gold_per_turn":
+            fraction=(1+x/(scale+abs(x)))/2
+        else:
+            fraction=max(0,x)/(scale+max(0,x))
+        points[name]=round(weight*fraction,4)
+    return dict(version=RULES["version"],rules=rules,raw=raw,points=points,total=round(sum(points.values()),2))
+
+
+def measure(endpoint=True):
+    turn,seed,active,*values=read_state(QUERY).split("|")
+    if seed!="-969945420" or (endpoint and (turn!="60" or active!="false")):
+        raise ValueError("Outside verified Paris endpoint")
+    raw=dict(zip(FIELDS,map(float,values),strict=True))
+    return dict(turn=int(turn),**score(raw))
+
+
+if __name__=="__main__":
+    print(json.dumps(measure(endpoint=False)))

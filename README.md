@@ -124,3 +124,5 @@
 - AlphaDefect 的完整对局、局部练习、并行采样与 PPO 训练设计。[论文](https://arxiv.org/html/2611.31076v2)
 - 通过 FireTuner 读取与操作运行中的《文明 VI》，可用于验证原版连接方案。[civ6-mcp](https://github.com/lmwilki/civ6-mcp)
 - 真实《文明 VI》长局智能体评测与记录方式。[CivBench](https://arxiv.org/abs/2609.02459)
+
+[首个移民的离线筛选与原版配对复验](docs/offline-settler-trials.md)
