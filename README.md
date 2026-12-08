@@ -6,7 +6,7 @@
 
 代码、演示数据和依赖已包含在仓库。Windows 上的安装、演示训练与预测、真实对局 JSONL 字段、指标解释及设备侧待办，见 [Windows 与 GPT 接手手册](docs/WINDOWS_HANDOFF.md)。
 
-新实验固定使用联机速度，可在单人模式运行。骑手爆发的建模字段、动作配合和实机验收见 [联机速度小马一波](docs/HORSE_RUSH.md)。
+新实验固定使用联机速度，可在单人模式运行。征服主实验采用[兵力、科技、文化及经济的联合评测](docs/DOMINATION.md)。骑手专项的建模字段、动作配合和实机验收见 [联机速度小马一波](docs/HORSE_RUSH.md)。
 
 ## M0 首都连接验证（Windows Steam）
 

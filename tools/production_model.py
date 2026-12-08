@@ -20,7 +20,16 @@ HORSE_STATE = ("horseback_riding", "maneuver_active", "magnus_established", "min
                "fielded_horsemen")
 
 
+DOMINATION = "online-domination-v1"
+DOMINATION_STATE = ("science_per_turn", "culture_per_turn", "gold_stock",
+                    "horse_stock", "iron_stock", "fielded_melee", "fielded_ranged",
+                    "fielded_cavalry", "fielded_siege", "city_count",
+                    "research_turns_left", "civic_turns_left")
+
+
 def state_fields(record):
+    if record["experiment"] == DOMINATION:
+        return STATE + DOMINATION_STATE
     return STATE + HORSE_STATE if record["experiment"] == HORSE_RUSH else STATE
 
 
