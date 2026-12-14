@@ -1,0 +1,153 @@
+{
+  "provenance": "Project-authored synthetic test fixture. Not exported game data.",
+  "tables": {
+    "Buildings": [
+      {
+        "BuildingType": "BUILDING_PALACE",
+        "Housing": 1
+      },
+      {
+        "BuildingType": "BUILDING_MONUMENT",
+        "Housing": 0,
+        "Cost": 17
+      },
+      {
+        "BuildingType": "BUILDING_GRANARY",
+        "Housing": 1,
+        "Cost": 19
+      }
+    ],
+    "Building_YieldChanges": [
+      {
+        "BuildingType": "BUILDING_PALACE",
+        "YieldType": "YIELD_GOLD",
+        "YieldChange": 2
+      },
+      {
+        "BuildingType": "BUILDING_MONUMENT",
+        "YieldType": "YIELD_CULTURE",
+        "YieldChange": 1
+      },
+      {
+        "BuildingType": "BUILDING_GRANARY",
+        "YieldType": "YIELD_FOOD",
+        "YieldChange": 1
+      }
+    ],
+    "GameSpeeds": [
+      {
+        "GameSpeedType": "GAMESPEED_ONLINE",
+        "CostMultiplier": 100
+      }
+    ],
+    "Units": [
+      {
+        "UnitType": "UNIT_SETTLER",
+        "Cost": 18,
+        "CostProgressionParam1": 6,
+        "CostProgressionModel": "COST_PROGRESSION_PREVIOUS_COPIES"
+      }
+    ],
+    "Technologies": [
+      {
+        "TechnologyType": "TECH_POTTERY",
+        "Cost": 5
+      },
+      {
+        "TechnologyType": "TECH_DEMO_CRAFT",
+        "Cost": 9
+      }
+    ],
+    "TechnologyPrereqs": [
+      {
+        "Technology": "TECH_DEMO_CRAFT",
+        "PrereqTech": "TECH_POTTERY"
+      }
+    ],
+    "Civics": [
+      {
+        "CivicType": "CIVIC_DEMO_TRADE",
+        "Cost": 6
+      }
+    ],
+    "CivicPrereqs": [],
+    "Policies": [
+      {
+        "PolicyType": "POLICY_COLONIZATION",
+        "PrereqCivic": "CIVIC_EARLY_EMPIRE",
+        "GovernmentSlotType": "SLOT_ECONOMIC",
+        "PrereqTech": null,
+        "RequiresGovernmentUnlock": null,
+        "ExplicitUnlock": 0
+      }
+    ],
+    "GlobalParameters": [
+      {
+        "Name": "SCIENCE_PERCENTAGE_YIELD_PER_POP",
+        "Value": "65"
+      },
+      {
+        "Name": "CULTURE_PERCENTAGE_YIELD_PER_POP",
+        "Value": "35"
+      },
+      {
+        "Name": "CITY_HOUSING_LEFT_50PCT_GROWTH",
+        "Value": "1"
+      },
+      {
+        "Name": "CITY_HOUSING_LEFT_25PCT_GROWTH",
+        "Value": "0"
+      },
+      {
+        "Name": "CITY_HOUSING_LEFT_ZERO_GROWTH",
+        "Value": "-4"
+      }
+    ],
+    "PolicyModifiers": [
+      {
+        "PolicyType": "POLICY_COLONIZATION",
+        "ModifierId": "COLONIZATION_SETTLERPRODUCTION"
+      }
+    ],
+    "DynamicModifiers": [
+      {
+        "ModifierType": "MODIFIER_PLAYER_UNITS_ADJUST_UNIT_PRODUCTION",
+        "CollectionType": "COLLECTION_OWNER",
+        "EffectType": "EFFECT_ADJUST_UNIT_PRODUCTION"
+      }
+    ],
+    "Modifiers": [
+      {
+        "ModifierId": "COLONIZATION_SETTLERPRODUCTION",
+        "ModifierType": "MODIFIER_PLAYER_UNITS_ADJUST_UNIT_PRODUCTION",
+        "OwnerRequirementSetId": null,
+        "SubjectRequirementSetId": null,
+        "OwnerStackLimit": null,
+        "SubjectStackLimit": null,
+        "RunOnce": 0,
+        "NewOnly": 0,
+        "Permanent": 0,
+        "Repeatable": 0
+      }
+    ],
+    "ModifierArguments": [
+      {
+        "ModifierId": "COLONIZATION_SETTLERPRODUCTION",
+        "Type": "ARGTYPE_IDENTITY",
+        "Extra": null,
+        "SecondExtra": null,
+        "Name": "Amount",
+        "Value": "50"
+      },
+      {
+        "ModifierId": "COLONIZATION_SETTLERPRODUCTION",
+        "Type": "ARGTYPE_IDENTITY",
+        "Extra": null,
+        "SecondExtra": null,
+        "Name": "UnitType",
+        "Value": "UNIT_SETTLER"
+      }
+    ]
+  },
+  "schema": "civ6-headless-rules-catalog-v1"
+}
