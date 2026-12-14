@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+PYTHONPATH=tools python3 -B -m unittest \
+ test_headless_campaign_city_seed \
+ test_headless_campaign_world \
+ test_headless_plot_menu_comparison \
+ test_headless_city_growth_quote \
+ test_headless_city_water \
+ test_headless_growth_readback \
+ test_native_fr2_growth_probe \
+ test_headless_t60_stop_gate \
+ test_headless_t60_score_audit.T60ScoreAuditTest.test_future_endpoint_records_income_not_growth_or_stock \
+ test_headless_t60_score_audit.T60ScoreAuditTest.test_independent_formula_counts_deficits_and_integer_counters \
+ test_headless_district_quote_replay \
+ test_headless_harvest_settlement \
+ test_headless_harvest_catalog \
+ test_headless_harvest_overflow_probe \
+ test_headless_harvest_scaling_probe \
+ test_headless_faith_ledger \
+ test_headless_religion_tick \
+ test_headless_fog_memory \
+ test_offline_progress_outbox \
+ test_headless_holy_site_placement \
+ test_headless_holy_site_campaign \
+ test_headless_jp3_shrine_boundary \
+ test_native_jp2_work_ethic_probe \
+ test_headless_fr2_native_boundaries \
+ test_headless_fr2_religion_ledger_audit.FR2ReligionLedgerAuditTest \
+ test_headless_fr2_city_checkpoint \
+ test_headless_fr2_settler_ap_audit \
+ test_headless_river_debit_probe \
+ test_headless_offline_full_campaign \
+ test_headless_opening \
+ test_headless_research \
+ test_headless_static_yields \
+ test_headless_fr2_opening_witness \
+ test_headless_fr2_citizen_evidence \
+ test_headless_fr2_citizen_compare \
+ test_native_fr2_citizen_probe \
+ test_headless_fr2_scout_shadow \
+ test_headless_native_campaign_input \
+ test_headless_t1_input \
+ test_headless_world_builder \
+ test_headless_campaign_economy.CampaignEconomyTest.test_settler_city_event_agrees_with_final_population_after_growth \
+ test_headless_campaign_economy.CampaignEconomyTest.test_placed_holy_site_excludes_tile_and_credits_faith_next_tick \
+ test_headless_campaign_economy.CampaignEconomyTest.test_rejected_second_city_order_leaves_first_city_district_unplaced \
+ test_headless_campaign_economy.CampaignEconomyTest.test_trusted_harvest_commits_once_without_inflating_city_income \
+ test_headless_campaign_economy.CampaignEconomyTest.test_opt_in_queue_switch_does_not_transfer_or_erase_investment \
+ test_headless_campaign_economy.CampaignEconomyTest.test_research_policy_cannot_choose_locked_tech \
+ test_headless_campaign_economy.CampaignEconomyTest.test_research_menu_cost_matches_queue_in_game_units \
+ test_headless_campaign_economy.CampaignEconomyTest.test_economic_card_choice_affects_cities_next_tick \
+ test_headless_campaign_economy.CampaignEconomyTest.test_god_king_capital_only_on_subsequent_ticks \
+ test_headless_campaign_economy.CampaignEconomyTest.test_synthetic_arrived_builder_mine_only_credits_when_worked

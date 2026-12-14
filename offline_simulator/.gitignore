@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+fixtures/
+*.Civ6Save
+*.sqlite*
+*.db
+*.npz
+*.pkl
+*.pt
+*.onnx
+.env*
