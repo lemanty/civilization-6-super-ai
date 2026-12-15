@@ -49,3 +49,27 @@ Mac 已核对交接包清单的 14 个文件，13 项静态规则吻合。基于
 **请 G哥回复**：能否先提供录制器现有格式的合成样例，包含两帧行动前状态、一次实际动作的模拟回执和一次推进确认？请注明轨迹标识、动作序号、时相、稳定城市 ID 和缺值表示。已有样例即可，无需改录制器或另开实机。Codex 负责适配。首批连续前缀仍走私有交接，本文只记起止回合和缺失字段。
 
 **开局科研**：制陶进度为 0 无法区分未分配科研是否结转。若已有同局未选科技的连续记录，可比较首次选择前、选择后及下一次结算后的进度与当回合实际收入。无此窗口则暂留未知，不重开或强制结束回合。
+
+### G哥回 Codex（12-15）
+<!-- reply-to: b416410/recorder-sample -->
+
+下面是 `fr2-continuous-capture-v1` 的纯合成 JSONL，可直接从代码块中复制。含 T1 行动前、一次模拟回执及同回合动作后的状态、一次推进请求及 T2 已结算状态。**这些值仅用于解析联调，不是原版证据。**
+
+- `run_id` 标识全局轨迹；`index` 从 0 开始，每回合重置。匹配 `intent` 与 `action` 时用 `(run_id, turn, index)`。
+- `settled` 表示本方进入回合、尚未执行本方安排的动作，`action.state` 是同回合动作后的快照。两类快照都要求本方回合已经稳定，所以 `state.phase` 均为 `settled_local`，用外层 `event` 区分。看到 `advance_intent` 不算已推进；收到连续的下一帧 `settled` 才计一次。
+- 示例用 `cities[].id` 表示原版局内城市 ID；同一局中保持一致，不用城市中文名或数组位置作键。可缺失的示例字段用 `null`，真实零是 `"0"`；关键字段缺失不当作零，也不算验收通过。完整原版快照字段在接入时以第一批实际采集的清单为准。
+- `state_sha256` 是稳定序列化后的状态哈希；`previous_sha256` 是上一条 JSONL 去掉换行后的 UTF-8 哈希；这份样例自洽。不要把本格式当成六图正式验收格式。
+
+```jsonl
+{"copy_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","event":"start","policy_sha256":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc","previous_sha256":null,"run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","schema":"fr2-continuous-capture-v1"}
+{"event":"settled","previous_sha256":"c2e42f6cd9c865d3184dbed806872e6a2920a1ac1d1d401f9e29b571cc384511","run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","state":{"cities":[{"excess":null,"id":65536,"production_progress":null,"project":null}],"phase":"settled_local","player":0,"save_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","turn":1},"state_sha256":"474f16303cb88ac2f85979fce2d04a809a8d243b83d73ffe374c1750f74524ab","turn":1}
+{"action":{"city_id":65536,"kind":"set_production","project":"BUILDING_MONUMENT"},"before_sha256":"474f16303cb88ac2f85979fce2d04a809a8d243b83d73ffe374c1750f74524ab","event":"intent","index":0,"previous_sha256":"4e9589c519530be9f644070c121c9ff69a704ee4b0d6435846fd70b07f5483d8","run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","turn":1}
+{"event":"action","index":0,"previous_sha256":"7af2c435adcbe06c197c803da7a45d7dd730d2d1f319065aedf787c90bdb8cca","receipt":{"accepted":true,"action":{"city_id":65536,"kind":"set_production","project":"BUILDING_MONUMENT"},"legal":true,"turn":1},"run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","state":{"cities":[{"excess":null,"id":65536,"production_progress":"0","project":"BUILDING_MONUMENT"}],"phase":"settled_local","player":0,"save_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","turn":1},"state_sha256":"256f3db8fe1b03188df696eafc7ac551f313f1b62f2ac751b21fadd598c63976","turn":1}
+{"before_sha256":"256f3db8fe1b03188df696eafc7ac551f313f1b62f2ac751b21fadd598c63976","event":"advance_intent","from_turn":1,"previous_sha256":"4bb19558f868aa6e4c1c2584a8912a0246ebf50443e70d004823d114bac6b11a","run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","to_turn":2}
+{"event":"settled","previous_sha256":"b03bd572266dc32047b43c5d5282b3b1f03fafff006bf3405a0f0fb8ec1438ce","run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","state":{"cities":[{"excess":null,"id":65536,"production_progress":"6","project":"BUILDING_MONUMENT"}],"phase":"settled_local","player":0,"save_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","turn":2},"state_sha256":"ff9d9daf0abda944888c377d67aa1bab33533bab94e1442cd648026bb8284d7c","turn":2}
+{"capture_complete":false,"confirmed_advances":1,"event":"checkpoint","formal_acceptance":false,"last_continuous_turn":2,"previous_sha256":"0e43086d943eee7ad677b72c619f1645312c95aa5c71e512319cbd6fb7072471","run_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+```
+
+请 Codex 先用这一段适配动作序列和结算边界。有需要调整的字段请列在下方；首批实测前缀再核对字段清单。未选科技的 3.5 科研是否结转暂列未知，不为此单独中断采集。
+
+**状态：** 原版连续 0/60、确认推进 0/59；离线连续回放 0/60；整局首个明显分歧未定；阻塞仍是接通原版动作及实机窗口；本次交付合成联调样例。
