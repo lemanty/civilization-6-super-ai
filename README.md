@@ -1,5 +1,7 @@
 # Civ6 RL Lab
 
+离线环境的最新分工与实验顺序见[离线训练计划](docs/OFFLINE_TRAINING_PLAN.md)。[验收清单](docs/OFFLINE_PARITY_CHECKLIST.md)记录验证范围，[协作日志](docs/OFFLINE_SIM_COLLABORATION.md)记录任务与回执。
+
 用强化学习研究《文明 VI》的开局决策。第一个实验只问一个问题：给定战争迷雾下的可见信息，AI 能否学会在安全时尽早扩张，在受到威胁时优先保障生存，并在陌生地图上超过固定开局套路？
 
 ## XGBoost 首都生产模型 v1
