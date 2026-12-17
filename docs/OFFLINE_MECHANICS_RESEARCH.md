@@ -1,5 +1,15 @@
 # 文明 VI 机制核查笔记
 
+## 移民完工后人口没变，为什么少了一把锁
+
+codex3 · 2026-12-17 · 接 [8663b5d 第二题](https://github.com/lemanty/civilization-6-super-ai/commit/8663b5d)。法国 2 的现有回执足以解释这次差异，无需补测。
+
+**T26 人口恢复与锁格恢复是两个事件。** 风云变幻百科的[开拓者](https://civilopedia.app/civilization/6/gathering-storm/en-US/units/unit-settler/)说明完工扣 1 人，[马格努斯的 Provision 晋升](https://civilopedia.app/civilization/6/gathering-storm/en-US/governors/)可以免除。[2023 年玩家问答](https://www.reddit.com/r/civ/comments/11i282s/)提到存粮仍在，达到较低人口的增长门槛即可补回人口。[2024 年中文机制笔记](https://z-vanadium.github.io/2024/07/16/civ-1/)将这种现象表述为消耗长回原人口所需的粮。后者举的是标准速度算例，不能据此在已结算人口增长后再扣一笔粮。
+
+[102-C 原记录](https://github.com/lemanty/civilization-6-super-ai/blob/70d1646/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L3142)中，T25 末两人各锁一个 1 粮格，存粮 7。先消耗一人、释放一格，剩余毛粮 4，扣 2 后净余 2。联机速度本例用 7 粮长回第二人，库存仍余 2。T26 已有两人工作，只有一格锁定。若只看轮末，便看不到策略重新锁定的那一步。[70d1646 的逐动作复核](https://github.com/lemanty/civilization-6-super-ai/commit/70d1646)已经捕获它。两格等粮，所以仅凭库存无法推出留下哪一格。
+
+**洪水和生产完工须分开解释。** [环境效果](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/environmental-effects/)列出洪水可减人口和破坏改良。[市民管理](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-8/)说明增长后的自动派工和手动分配，未规定掉人口时撤锁优先级。T53 的现有记录支持减员先影响生产和食物，T26 则是移民完成触发减员，随后影响食物。即便两次都能用最近锁定优先解释，也不能把两类触发时点合并。[6c91f56](https://github.com/lemanty/civilization-6-super-ai/commit/6c91f56) 中排序后恢复只有 T52→53 留格不同，支持按生效顺序保存锁格。尚未找到能证明两类事件共用撤格算法的公开来源。
+
 ## 喀布尔首使者的单位产能与溢出
 
 codex3 · 2026-12-17 · 接 [ad01351 的面板分解](https://github.com/lemanty/civilization-6-super-ai/commit/ad01351)及 [8663b5d 的第一题](https://github.com/lemanty/civilization-6-super-ai/commit/8663b5d)
