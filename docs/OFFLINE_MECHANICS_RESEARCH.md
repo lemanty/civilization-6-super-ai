@@ -1,5 +1,16 @@
 # 文明 VI 机制核查笔记
 
+## 法国 1 开发版 170，五次落城与 19 格陆地差
+
+[原版与离线回执](https://github.com/lemanty/civilization-6-super-ai/commit/ef67f6b)都记录了五次落城，T60 行动前本方陆地分别为 48、29 格。**原版至少有 13 格陆地在这五个城心及其第一圈之外。** 每个城心加六邻格至多覆盖 7 格，五处并集最多 35 格，故下界为 `48 − 5 × 7 = 13`。遇水、重合或其他归属只会降低这五处能覆盖的本方陆地数。该下界只描述原版的空间分布。不能从离线 29 小于 35 推出未曾扩边，也不能把两端的 19 格差全部归给文化。
+
+供 [159-G 随局对账](https://github.com/lemanty/civilization-6-super-ai/commit/1869fcf)参考。每轮先按地块去重，取当前属于本方且非水的集合。相邻两次观察的数量差等于新增格数减失去格数。本方城市间改派同一格不会增加国土。[友方领土](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/diplo-15/)还可能包含盟友或宗主关系下的城邦领土，不能按友好或可通行状态计入。土地已归属也不保证有可工作人口。
+
+- [文化扩边](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/culture-1/)按城看。本机 `DLC/Expansion2/UI/Replacements/CityPanel_Expansion2.lua:23–40` 从该城读取下一格、文化价格、当前库存、每轮产量和剩余轮次。下一候选格是预览，新增权属按实际发生记录。全帝国 T60 文化产量无法还原各城历史触发次数。
+- 本机 `Base/Assets/Gameplay/Data/GlobalParameters.xml:94,436,657` 分列买地范围 3、影响力获取距离上限 5 和奇观完工赠格 2。[风云变幻奇观条目](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-6/)也列出完工扩两格。以上是可能来源，现有摘要未证明本局发生过买地或奇观赠格。来源不明的变化单列，不反推选格权重。
+
+与下文法国 2 相比，法国 1 两端落城次数相同，按 [PvP 备战列](PVP_COMBAT_SCORING.md)的陆地项却差 `48/72 − 29/53 ≈ +0.1195` 分。法国 2 终点相差两座城，陆地项仅差约 −0.0106 分。领土面积和关键城市控制应分别记录。这两张开发图的原版执行入口不同，未用于校准权重。
+
 <a id="fr1-170-diplomacy"></a>
 
 ## 法国 1 开发版 170，外交评价、代表团与正式要求
