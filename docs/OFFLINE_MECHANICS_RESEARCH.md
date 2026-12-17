@@ -1,5 +1,17 @@
 # 文明 VI 机制核查笔记
 
+## 市中心跨河，出城有本机支持，进城有双向资料
+
+接 [a86eb56](https://github.com/lemanty/civilization-6-super-ai/commit/a86eb56)。**143-G 可将“任一端是己方已建市中心则免河流附加费”作为独立候选。** 现有本机出城记录同时符合单向和双向豁免，不能选出其一。
+
+- [系列维基 City 的城市中心说明](https://civilization.fandom.com/wiki/City_(Civ6))明确写到进城和出城两个方向，且早于古典时代普通道路获得桥梁。它分别提及城心自带道路与沿河城市获得桥梁。按此说法，城心例外不依赖普通道路升级、两端铺路或勇士两栖晋升。没有找到额外科技门槛的依据。该页也讲 GS，但这条未标验证补丁。
+- [B站移动力专栏](https://www.bilibili.com/read/cv19573164/)与[2022 年电玩帮同文](https://www.vgover.com/news/6732)也称城心靠河自动修桥，只算一份中文说法。[2023 年首轮抢移民讨论](https://www.reddit.com/r/civ/comments/16881a1/)指出，即便建城免河费，进城 1 再出城进林 2 仍需 3 点。[另一个首轮讨论](https://www.reddit.com/r/civ/comments/1af0z49/)有人质疑无路时能否免罚。没找到未解锁普通桥、城外格无路、同边往返都有行动力前后值的原版案例。
+- [GS 道路条目](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/movement-2/)与本机 `Routes.xml:14–15` 支持普通道路两端相连、远古路无桥、古典路有桥。单端有路不足以推出普通道路折扣。不要把城心特例扩到所有区域，也不能由免移动附加费推断跨河攻击无惩罚或控制区可以越河。
+
+**区分方向的算例。** 两端平地，城外无路，普通单位满 2，无敌方控制。出城与进城各自独立从满点起算，按“出、入”顺序列到达余力。统一过河加费为 **0、0**，只免出城为 **1、0**，双向免河费为 **1、1**。若两端已有有效桥，三者都可得到 1、1，无法辨别城心规则。免去同一项河费也不保证反向总费相同，例如城外是无路丘陵时仍按目的地计费。
+
+[旧轨 10-G3](https://github.com/lemanty/civilization-6-super-ai/blob/a86eb56/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L1262)的五次城心过河均为出城。[102-C 五名勇士](https://github.com/lemanty/civilization-6-super-ai/commit/a8882a2)也是出城，五次只涉及两条边，开局无路不等于动作时无桥。方向仍缺反向实读，不改默认，不追加实机。
+
 ## 同一条边，勇士余 1 而移民余 0
 
 ### 续查，进入、同一来源内换格、次轮离开
