@@ -37,17 +37,38 @@ codex3 · 2026-12-17 · [训练计划](OFFLINE_TRAINING_PLAN.md) · [机制核�
 - **对局抽查。** [833](https://civfrdata.fr/games/833) 与 [848](https://civfrdata.fr/games/848) 在导出中均为 Lakes，分别 T31、T138 以 CC 结束。[94](https://civfrdata.fr/games/94) 与 [318](https://civfrdata.fr/games/318) 分别标为 T106、T126 军事胜利。四局均核对网页的结束类型与轮次。CC 和 Military 都没有指出哪条战线由谁取胜。
 - **用于训练分析。** 先保留整局赛果，再按决策当时是否仍在进行选取样本。1,032 行中仅 10 行在 T40 前结束，另有 121 行在 T40 至 T59 结束。优先查找这些局的战前回放，避免只保留撑到 T60 的队伍。禁止把结束后的经济值补零或沿用末值。赛季、规则和地图组成不同，这些比例不能外推至项目六图，也不足以校准[战斗权重](PVP_COMBAT_SCORING.md)。
 
-## 三局真人战报能核实到哪一步
+### 法国埃莉诺与北条时宗同场的五局
 
-**先看升级能否赶上第一轮进攻，再看经济面板。** 以下均为 [Realms Beyond 多人对局](https://www.sullla.com/Civ6/civ6MP_white.html)的参战者文字记录与复盘。三局可核实具体事件，未取得完整存档、逐轮视野或视频画面。速度和补丁条件各异，无法按[战役草案](PVP_COMBAT_SCORING.md)核齐连续 12 轮及末三轮控制状态。三局都不进入胜率拟合，评分仍为先验。
+按[项目领袖](OFFLINE_PARITY_CHECKLIST.md)查上述 1,033 行。对两队各四个 `Pick` 字段只去首尾空格并转小写。精确匹配 `eleanor of aquitaine (france)` 的有 31 行，匹配 `hojo tokimune` 的有 163 行。同场 5 行，逐一核对了网页双方阵容和赛果。
+
+| 两位领袖的关系 | 已核对的记录 | 解读 |
+|---|---|---|
+| 分属对手 | [143，Tilted Axis，T81](https://civfrdata.fr/games/143)、[1814，Seven Seas，T79](https://civfrdata.fr/games/1814) | 都是法国埃莉诺所在队以 CC 获胜。未证实两人直接交战，不能计成两次法日对战胜利。 |
+| 同队 | [206，T83，CC 胜](https://civfrdata.fr/games/206)、[325，T60，CC 负](https://civfrdata.fr/games/325)、[423，T93，文化胜](https://civfrdata.fr/games/423) | 206 对手另有英格兰埃莉诺。若只搜人名，同局会被误分到对手组。 |
+
+[1929](https://civfrdata.fr/games/1929) 的另一队标为 `eleanor-fr`，同队还有 `sub for` 占位。该局由北条所在队 T89 以 CC 获胜。别名是否合并会改变这组小样本的胜负分布，暂不并入。以上只是检索回放的入口，不能估计领袖强弱。
+
+### 怎样把比赛结果和视频对应起来
+
+- [第 6 局](https://civfrdata.fr/games/6)与 [OnSpotTV 录像](https://www.youtube.com/watch?v=Vg5s6RD9WYo)均指向 2025-01-25 的 Golden Age 对 Looking For DShark。按各自队伍核对八名领袖，简介中的玛雅按六日夫人、帝国时代维多利亚按普通维多利亚对应，组合在导出中唯一。赛果为 Golden Age 在 T78 以 CC 获胜。简介在 12:02 和 21:35 各列一张地图，[31:42 才标为比赛地图](https://www.youtube.com/watch?v=Vg5s6RD9WYo&t=1902s)，[2:49:13 标为胜利界面](https://www.youtube.com/watch?v=Vg5s6RD9WYo&t=10153s)。前两段不能直接拼进正式开局。
+- [第 40 局](https://civfrdata.fr/games/40)与[同日录像简介](https://www.youtube.com/watch?v=EsaZ1GX3irw)均为 2025-02-26 的 DShark 对 Golden Age。七个席位一致，剩下一席赛果页和导出写库佩，视频简介写高棉。暂不把该席位与对局数据合并。这里的 DShark 和第 6 局的 Looking For DShark 是不同队伍。
+
+两条视频只核对了公开简介，未核实画面、字幕和模组版本。游戏回合、交战和经济数据不能从播放器时长推算。
+
+## 四局真人战报能核实到哪一步
+
+**先看升级能否赶上第一轮进攻，再看经济面板。** 以下均为 [Realms Beyond 多人对局](https://www.sullla.com/Civ6/civ6MP_white.html)的参战者文字记录与复盘。四局可核实具体事件，未取得完整存档、逐轮视野或视频画面。缺少统一的速度和补丁条件，无法按[战役草案](PVP_COMBAT_SCORING.md)核齐连续 12 轮及末三轮控制状态。四局都不进入胜率拟合，评分仍为先验。
 
 | 对局与版本 | 战报记录的经济数值与动员 | 可核实的战果与限制 |
 |---|---|---|
 | [PBEM1，四人原版 1.0.0.56 至 1.0.0.129](https://www.sullla.com/Civ6/PBEM1-1_white.html) | [法兰克福战前](https://www.sullla.com/Civ6/PBEM1-7_white.html)，罗马拿下斯德哥尔摩城邦后，连同商路、政策变化，回合金从 24 升至 38，德国约 12。文化为 42 对约 19。T98 罗马换回职业军队，再将两名弓箭手升为弩手，T99 大举进攻。 | 罗马攻下法兰克福，战报合计自损 1 骑手、1 弩手，击杀德军 10 个单位。[次轮德军后撤](https://www.sullla.com/Civ6/PBEM1-8_white.html)。德国军力 T99 至 T101 从 323 降至 142，约降 56%，不能将降幅直接折算为损失锤数。[此前另一场争夺](https://www.sullla.com/Civ6/PBEM1-6_white.html)中该城曾反复易手，须按交战双方分开。 |
 | [PBEM17，七人风云变幻](https://www.sullla.com/Civ6/PBEM17-1_white.html) | [T100 两座首都](https://www.sullla.com/Civ6/PBEM17-4_white.html)克里、俄罗斯基础锤分别为 38、25，比值 1.52，不能外推全国产能。两国科技均约 120/轮。[T101 克里](https://www.sullla.com/Civ6/PBEM17-5_white.html)借黄金时代自由探索和使者拉开科技差，用存金升级三艘护卫舰，俄方走哥萨克路线，缺同代舰船。 | T105 俄舰队受重创，俄方认负，战报到此结束。克里已破 Radio 城墙，仍在劫掠，尚未夺城。可记海战优势与认负，攻城结果截尾。 |
 | [PBEM7，资料片前原版组队](https://www.sullla.com/Civ6/PBEM7-1_white.html) | [截至 T153](https://www.sullla.com/Civ6/PBEM7-4_white.html)罗马、中国八轮合计击沉 42 舰。[T155 罗马](https://www.sullla.com/Civ6/PBEM7-5_white.html)报告五折下单骑士升坦克 230 金，两个军团按四个单体约合 920 金。只作该局支出估算。 | 罗马 T155 夺 Lepanto、T156 夺 Valletta，实际攻城的是舰船。不能把同期陆军升级记为夺城贡献。T159 三队协议和局，局部夺城事实保留。 |
+| [PBEM4，六人自制岛图](https://www.sullla.com/Civ6/PBEM4-1_white.html)，补丁未核 | 北条 T63 仅有三城，战报记有用信仰购买图书馆、大学的路径。[T163 巴西战舰出现](https://www.sullla.com/Civ6/PBEM4-5_white.html)，日本先撤再于浅水拦截。约 160 科是后续夺城时的数值，不能用作战前输入。 | [日方战损回顾](https://www.sullla.com/Civ6/PBEM4-6_white.html)称己方损失三艘铁甲舰，击沉三艘单舰和一支合编舰队。四个战术单位折合五艘舰，不能把两种统计相加。T169 攻下 Tijuca，T175 日本获胜。 |
 
 复盘时给同一批兵记录科技解锁、折扣生效、付费升级、到达战区、首次参战五个时点。若两名弓箭手已升级，估值只计现有弩手，已花的金和已兑现的折扣不再计作下一次升级能力。用首次交战前的数值预测，之后的劫掠金、占领城市产出和对手军力跌幅只能用于解释战果。
+
+对照 PBEM4 时，[北条的神风](https://civilopedia.app/civilization/6/gathering-storm/en-US/civilizations/leader-hojo/)和本机 `Base/Assets/Gameplay/Data/UnitAbilities.xml:1329–1336,1862–1869` 都把 +5 战斗力限定在相应位置，分别适用于沿海陆地上的陆军和浅水中的海军。只给满足条件的参战单位计入。[耶稣会教育](https://civilopedia.app/civilization/6/gathering-storm/en-US/religions/belief-jesuit-education/)可把信仰转成学院或剧院广场建筑。已买图书馆的收益体现在后续科研中，花掉的信仰不能再计作可用军费。
 
 ## 同图挑战和实际战报
 
