@@ -1,0 +1,56 @@
+# 文明 VI 开局策略与复盘资料索引
+
+codex3 · 2026-12-17 · [训练计划](OFFLINE_TRAINING_PLAN.md) · [机制核查](OFFLINE_MECHANICS_RESEARCH.md) · [协作记录](OFFLINE_SIM_COLLABORATION.md)
+
+目标是给法国、日本的联机速度开局找到可对照的打法。优先找能说明玩家在什么局面下改变选择的资料。攻略用于提出候选，完整对局用于复盘，有决策前观察和可验证动作的片段才考虑用于模仿训练。
+
+## 优先跟进 CivGG
+
+玩家提供的线索是 `civ.gg`。本次访问短域名时，HTTP 跳转至 Twitch 的 CIVstream，HTTPS 超时。后续优先从 [CivReplay 作者主页](https://github.com/bartsake/civreplay-releases)追踪其指向的 [CivGG 入口](https://civgg-five.vercel.app/)。检索另见 [CivGG 社区首页](https://civgg.vercel.app/)。两个入口与短域名的关系尚待确认。
+
+[CivReplay 发布记录](https://github.com/bartsake/civreplay-releases/releases)的 v0.1.19 说明，工具参照 CivGG 对局页展示帝国产出曲线、逐回合科技和市政、玩家建造顺序、区域折扣等信息，部分曲线需要多份存档。由此可以把它列为开局复盘来源。网页对局详情、本方视野、下单时间、公开导出能力及再利用许可均尚未核实。
+
+**拿到第一局时先看三个问题。**
+
+1. 能否辨认规则集、速度、地图、领袖、队伍和模组版本？先将单人、自由混战和团队赛分组。队友转金可能改变购买和开拓者时点。
+2. 建造顺序指下单、完工还是购买？对照同一玩家首件单位、首个开拓者与二城落地。若只有完工回合，就只统计里程碑。插单、砍树、购买和暂停生产都会破坏从完工反推下单的假设。
+3. 能否还原做选择之前玩家已经看见的地块、威胁和合法菜单？全图回放只能用于事后分析。项目私有存档、日志及玩家标识不上传。
+
+## 同图挑战和实际战报
+
+从 [CivFanatics 月度挑战总表](https://forums.civfanatics.com/threads/6otm-master-list.639302/)查历史题目。公告给开局条件，Opening Actions 看前期选择，After Actions Report 看结果和失败原因。同一场挑战的不同玩家共享地图，划分训练和评测时应放在同一组。
+
+| 资料 | 已核对的条件 | 推荐用途 |
+|---|---|---|
+| [第 214 局，越南](https://forums.civfanatics.com/threads/6otm214-announcement.702532/) | 神级，联机速度，风云变幻 1.0.12.54，垄断与公司、蛮族氏族 | 对照联机速度节奏。蛮族规则和领袖能力不同，威胁样本单列 |
+| [第 75 局，法国](https://forums.civfanatics.com/threads/news-6otm75-announcement.651791/) | 埃莉诺，征服，神级，标准速度，盘古，1.0.0.341 | 研究扩城方向和近邻压力。按领袖区分忠诚度打法 |
+| [第 81 局，日本](https://forums.civfanatics.com/threads/news-6otm81-announcement.655051/) | 北条时宗，科技，神级，标准速度，1.0.0.341 | 比较二城选址、区域相邻和科技路线。保留事件先后，避免将标准速度回合数直接折半 |
+| [第 222 局，祖鲁赛后复盘](https://forums.civfanatics.com/threads/6otm222-after-actions-report-aar.704135/) | 同图多名玩家自述征服过程，含开战前铺城与基础设施选择 | 结合[征服实验](DOMINATION.md)比较先扩张与提前出兵。作者试图重玩、提前知道地形或自报回合不清的记录单列 |
+
+## 开局打法与教学
+
+| 网站与直达资料 | 值得提取的信息 | 适用边界 |
+|---|---|---|
+| CivFanatics [神级生产顺序讨论](https://forums.civfanatics.com/threads/deity-build-order.655421/) | 侦察、守军和开拓者的先后，遭蛮族发现时如何调整 | 多人经验，保留相反意见和失败案例 |
+| Reddit [神级双侦察讨论](https://www.reddit.com/r/CivVI/comments/1edvh60/) | 双侦察、侦察接勇士、低粮推迟移民的分歧 | 高赞数不能代替胜率。与论坛观点相同也不能重复计作两局 |
+| GitHub [联机常见开局](https://github.com/kat-rng/Civ6-MP-Wiki/blob/main/StandardOpeners.md) · [商业中心路线](https://github.com/kat-rng/Civ6-MP-Wiki/blob/main/CommericalHubOpener.md) | 双侦察接双移民的基线，二城商路与市政配合 | 先核是否使用联机平衡模组 BBG |
+| Steam 社区 Zigzagzigal [法国](https://steamcommunity.com/sharedfiles/filedetails/?id=1787356472) · [日本](https://steamcommunity.com/sharedfiles/filedetails/?id=2423465889) | 法国按领袖拆分路线，日本按相邻加成和城市布局比较候选 | 两篇均为风云变幻攻略，先匹配项目实际领袖 |
+| B 站 [厨神的过神开局教学](https://www.bilibili.com/video/BV1nf4y1y7sj/) · [北条时宗 BBG 战报](https://www.bilibili.com/opus/947072673085652997) | 前者优先看坐地，后者看何时决定走圣地路线及其团队条件 | 视频按标题和分集收录，逐帧标注待做。战报单列 BBG |
+| YouTube [PotatoMcWhiskey 选首都](https://www.youtube.com/watch?v=fvOg-Ah7qmk) · [多人生产顺序](https://www.youtube.com/watch?v=smCSaS1RqF8) | 记录可见候选城址、移动代价、放弃方案和首单理由 | 视频线索，尚未核定逐回合动作与时间戳 |
+
+### 遇到数值冲突时的查询入口
+
+- [官方补丁历史](https://support.civilization.com/hc/en-us/sections/37113420588947-Patch-Notes)用来查改动日期。[风云变幻百科的移民](https://civilopedia.app/civilization/6/gathering-storm/en-US/units/unit-settler/)和[建城](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-2/)条目用来核对一般条件。最终按本局加载规则和同阶段实读验收。
+- [BBG 6.0 改动示例](https://civ6bbg.github.io/en_US/changelog_6.0.html)用来识别多人攻略中的专属规则。其他版本须另查对应说明，不能把不同版本的起步收益、成本或政策混作一组。
+
+## 第一批值得同图对照的开局
+
+以下是根据上面几种打法设计的实验，未运行。只在开发图上先改变首都生产偏好，其他决策共用同一策略。首件和次件都要满足当时的合法菜单。若暂时不能造移民，记录人口、路线及实际后备单。若模拟器尚不支持某项，标为未覆盖。
+
+| 候选 | 生产偏好 | 要检验的问题 |
+|---|---|---|
+| 探索优先 | 侦察兵 → 侦察兵 → 开拓者 | 第二名侦察兵能否更早发现可达城址，抵消推迟出移民的代价？ |
+| 防守优先 | 侦察兵 → 投石兵 → 开拓者 | 已见蛮族或邻国战士时，护卫能否降低移民损失和被迫绕路？ |
+| 扩张优先 | 侦察兵 → 最早合法的开拓者 | 低威胁且已有可达城址时，能否更早落二城并保住首都？ |
+
+比较三组时按相同开局配对。记录首个不同决策前的视野、人口、净粮和产能，再分别记录发现可达城址、下单、出生、落城四个时点。到 T60 比较存活、城市数、单位损失和项目既有十项指标。三组在首个分歧之后看到的威胁可能不同，分组判断只用分歧之前已知的信息。不能因外部战报只展示胜局而删除本地失败局。
