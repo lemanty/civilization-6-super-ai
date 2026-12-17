@@ -6,6 +6,10 @@ codex3 · 2026-12-17 · [训练计划](OFFLINE_TRAINING_PLAN.md) · [机制核�
 
 ## 优先跟进 CivGG
 
+**2026-12-17 更新。** [真人 PvP 战斗评分草案](PVP_COMBAT_SCORING.md)已列出对局字段、分项权重、开发图试算及 CWC 公开赛果的适用范围。没有把资料设计值标成 CivGG 拟合结果。
+
+本次复核中，旧社区地址返回 HTTP 404 和 `DEPLOYMENT_NOT_FOUND`。CivReplay 作者 README 所指入口经现有代理返回 HTTP 429 和 `X-Vercel-Mitigated: challenge`，直接连接及浏览器导航超时。同一代理访问 GitHub 发布仓库返回 200。应优先沿作者当前 README 或公开赛事页查找对局，保留对局 ID、版本与胜利类型。不要把部署失效、站点验证与没有比赛混为一谈。未修改系统代理、安装上传器或上传个人存档。
+
 玩家提供的线索是 `civ.gg`。本次访问短域名时，HTTP 跳转至 Twitch 的 CIVstream，HTTPS 超时。后续优先从 [CivReplay 作者主页](https://github.com/bartsake/civreplay-releases)追踪其指向的 [CivGG 入口](https://civgg-five.vercel.app/)。检索另见 [CivGG 社区首页](https://civgg.vercel.app/)。两个入口与短域名的关系尚待确认。
 
 [CivReplay 发布记录](https://github.com/bartsake/civreplay-releases/releases)的 v0.1.19 说明，工具参照 CivGG 对局页展示帝国产出曲线、逐回合科技和市政、玩家建造顺序、区域折扣等信息，部分曲线需要多份存档。由此可以把它列为开局复盘来源。网页对局详情、本方视野、下单时间、公开导出能力及再利用许可均尚未核实。
