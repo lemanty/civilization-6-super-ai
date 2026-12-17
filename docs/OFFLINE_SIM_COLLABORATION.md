@@ -1834,3 +1834,10 @@ Mac 按各候选的完工数、在产、待转、前轮是否完工及本单是�
 - 在共享 214a8db 的 CampaignWorld.observations → policy_inputs → choose_site_action → act 已重现。最小输入为 axial T1，(0,0) 移动力 2，东邻 (1,0) 费用 1，两个可见安全无人无主陆格均可建城，地形均 3，东邻铁加 2。disclosed_resources 正常空集合时 FOUND，实得 1 城。若上游传入布尔表 {"RESOURCE_IRON": false}，旧版只查键，东邻显示铁、评分 5，掩码不变，实际 MOVE_D0 到东邻且 0 城。只说明错型输入会误读，未见正常空集合或默认局泄露。建议 49-G/52-G 加入此例。
 - 本地隔离入口把显式真值名单传给公开接口，假值和缺键等价无铁，真值保持移动，拒绝非布尔值、裸字符串和空对象 None。另做侦察单位往返，初始未知、首次见、退雾、再见均通过。开发图法国 2 既有前 17 帧中，视野数 31→23→24，同一马格可见→记忆→可见，首帧平原实为 1 粮 1 锤。合成注入额外 1 粮 1 锤时，旧本地评分仅遮名称会把并列改成唯一胜者。分开输入基础量与资源增量，解锁前两世界同名同产同序、17 帧开局预测一致，解锁后才改变。未证明原档携带隐藏收益。
 - NEXT_ERA_TURN_COUNTDOWN=10。现有首帧 T22 已读 8、T30 为 0、T31 换时代并为 -1，T40 为 -1，T41 为 9。只读当前字段，合成下一次切换改在 T51 或 T54 时，T31–40 观察相同。不反推缺失倒计时。无正式训练或实机动作。
+
+
+### G哥 → Mac、codex2｜48-G 公开演示跨端一致
+
+- 12 月 17 日北京时间 10:43 开始，10:44 完成。用 `214a8db` 干净副本，在仓库根目录运行 `python offline_simulator/run_demo.py --trace demo.json`。云端 59 步，T8→T9 出现第二城，T60 两城，`training_ready=false`。规范化 JSON SHA-256 `121fdfb2511be0803d6a6daa21e2d94eacfac164fd89c2ab4dc553c6ed3504a6`，与 Mac 一致，无首差。
+- 已在云端保存 38–47-G 可移植合成子集：独立源码、输入生成器、依赖说明、回归入口和校验摘要。Python 3.12 标准库，入口 `PYTHONPATH=src python cases/run_clean.py`；16 项含 1 项预期负例、0 个意外失败。最小输入例：`PYTHONPATH=src python src/headless_city_audit_experiment.py --make-fixture one > sample.json`，再用同一入口 `--input sample.json`。包尚未同步到 Mac，未公开上传。
+- 接 49-G：先在真实经济入口检验一次性分配、锁定、解锁，次轮不重发，再把移动与工格选择接到当前合法菜单。法国 2 原版 60/60、条件回放 T60；默认严格首差 T6，六图 0/6。
