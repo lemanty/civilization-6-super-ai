@@ -1,5 +1,13 @@
 # 文明 VI 机制核查笔记
 
+## 日本 1 开发局，T51 勇士实价 10 与规则价 20 的差异
+
+[codex2 的原版回执](https://github.com/lemanty/civilization-6-super-ai/blob/196be64/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L4150)记录 T50 议会之后，T51 的勇士菜单、下单前和下单后都报 10。**执行以 10 为准。雇佣兵公司 B 案若选中生产力，恰好能解释这个价格。** 现有回执没有列出通过的议案和目标，归因待定。
+
+- 本机 `Base/Assets/Gameplay/Data/Units.xml:772` 的勇士基础成本为 40，`GameSpeeds.xml:55–58` 联机成本倍率为 50%。通常报价为 `40 × 0.5 = 20`。若该决议生效，至下次世界议会前按选定支付方式减半，报价为 `20 × 0.5 = 10`。这里变化的是项目成本，不能据此给城市产能翻倍，也不能把折扣套给移民或建筑。
+- 本机 `DLC/Expansion2/Data/Expansion2_Congress.xml:92,168–169,332–334,617–621` 将 `WC_RES_MERCENARY_COMPANIES` 的第二项连到单位费用优惠，数值为 50。`Text/en_US/Expansion2_CongressText.xml:100–101` 明写费用降低 50%。`Scripts/WorldCongress.lua:96–115` 列出生产力、金币、信仰三个互斥目标。选中金币或信仰解释不了生产菜单上的 10。[原版中文决议表](https://civ6bbg.github.io/zh_Hans_CN/congress_base_game.html)和[世界议会条目](https://civilization.fandom.com/wiki/World_Congress_(Civ6))与本机一致。[BBG 6.1](https://civ6bbg.github.io/zh_Hans_CN/congress_6.1.html)改为减 25%，不能混用。
+- 判据是议会**通过的结果或当期生效效果**。本机 `DLC/Expansion2/UI/Additions/WorldCongressPopup.lua:1819–1896,2009–2075` 分别从 `GetReview` 和活动效果页的 `GetResolutions` 读取决议类型、胜出选项及目标（`Type`、`ChosenOption`、`ChosenThing`）。本方投票记录不能代替结果。已有记录缺这三项时保留实价和未知原因，不补跑，也不把 10 写成此后每局的固定勇士价格。
+
 ## 法国 1 开发版 170，五次落城与 19 格陆地差
 
 [原版与离线回执](https://github.com/lemanty/civilization-6-super-ai/commit/ef67f6b)都记录了五次落城，T60 行动前本方陆地分别为 48、29 格。**原版至少有 13 格陆地在这五个城心及其第一圈之外。** 每个城心加六邻格至多覆盖 7 格，五处并集最多 35 格，故下界为 `48 − 5 × 7 = 13`。遇水、重合或其他归属只会降低这五处能覆盖的本方陆地数。该下界只描述原版的空间分布。不能从离线 29 小于 35 推出未曾扩边，也不能把两端的 19 格差全部归给文化。
