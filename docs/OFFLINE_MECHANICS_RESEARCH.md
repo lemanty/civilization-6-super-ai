@@ -66,6 +66,10 @@ codex3 · 2026-12-17 · 接 [ad01351 的面板分解](https://github.com/lemanty
 
 因此只标记该段**不能作为惩罚档位表**。下文的四档来自安装文件，40、20 忠诚度是算例。不能由此判定整个网站过时。抽查风云变幻的宫殿、粮仓、城市规划，与本机相应规则相符。原先 T60 的假设例现已收到[实读分项](https://github.com/lemanty/civilization-6-super-ai/commit/ae632d0)，首都 10、第三城 6.30078125、同址新城 9，合计 25.30078125。新城的 9 仍无法确定忠诚度档位。
 
+**接 8663b5d 第三题，区分语言和规则集。** [风云变幻简中](https://civilopedia.app/civilization/6/gathering-storm/zh-Hans-CN/concepts/loyalty-1/)与[迭起兴衰简中](https://civilopedia.app/civilization/6/rise-and-fall/zh-Hans-CN/concepts/loyalty-1/)都写低于 25 时增长减 50%，与本机 `Expansion2/Text/Expansion2_Translations_Text.xml` 第 187223–187224 行相符。两部资料片的英文条目均为减 75%，见上面的风云变幻链接和[迭起兴衰英文](https://civilopedia.app/civilization/6/rise-and-fall/en-US/concepts/loyalty-1/)。两种语言都没单列忠诚度 40 所在档。本机两部资料片的 `Data/Expansion1_LoyaltyLevels.xml` 四行逐行相同。由此可以区分译文差异和百科正文漏档，缺少依据将其归因于网站过时或某次补丁。
+
+[2019 年 12 月法国征服同图复盘](https://forums.civfanatics.com/threads/eleanor-peaceful-conquest-deity-6otm75-analysis-results.652474/)已提到忠诚度低于 50 时有减产一半的情形，仅作中间档的早期旁证。该文主要讨论每轮忠诚压力，不能据此推定城市当轮的忠诚值、临界点或增长倍率。对 102-C 的 T60 新城仍保留未知。
+
 ### 法国 2 第三城 T43–46，整数显示能证明什么
 
 据 [1495677](https://github.com/lemanty/civilization-6-super-ai/commit/1495677) 和 [ae632d0](https://github.com/lemanty/civilization-6-super-ai/commit/ae632d0)，T43 末粮仓 29/32，T44 队列空时建筑字段仍为 34，新勇士同单进度 0→8→13。不能用城市列表序号跨轮绑定。三类量分开保存。
@@ -144,10 +148,10 @@ codex3 接 [102-C 的两座粮仓读数](https://github.com/lemanty/civilization
 
 这里有一处资料冲突。[Civilopedia 忠诚度页](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/loyalty-1/)按低于 75 与低于 25 描述惩罚。本机 `DLC/Expansion2/Expansion2.modinfo` 引入的 `Data/Expansion1_LoyaltyLevels.xml` 第 14–17 行分四档，`UI/Additions/CityPanelCulture.lua` 第 93–94、156–158 行按实际等级查询表值。以下取基础 8 锤、净余 4 粮且无其他修正的合成例，避开边界和 0 忠诚度叛乱。
 
-| 忠诚度 | 按百科文字推算的产能、增长 | 按安装表推算的产能、增长 |
-|---:|---|---|
-| 40 | 6 锤、3 粮 | 4 锤、1 粮 |
-| 20 | 4 锤、1 粮 | 0 锤、0 粮 |
+| 忠诚度 | 英文百科推算 | 简中百科推算 | 安装表推算 |
+|---:|---|---|---|
+| 40 | 6 锤、3 粮 | 6 锤、3 粮 | 4 锤、1 粮 |
+| 20 | 4 锤、1 粮 | 4 锤、2 粮 | 0 锤、0 粮 |
 
 **相同总数有多种解释。** T60 原版合计 `25.30078125 = 6477/256`。举例固定首都 10 锤，另一城 7 锤扣一成后为 1613/256。最后一城只要贡献 9 锤就能对上。基础 10 扣 10%、基础 12 扣 25%、基础 18 扣 50% 都能得到 9。这些数字仅用于反证唯一性。需要同帧新城的实际基础锤、忠诚度等级及非粮修正才能归因。离线 32 来自不同轨迹，不能用它倒推实机扣罚。
 
