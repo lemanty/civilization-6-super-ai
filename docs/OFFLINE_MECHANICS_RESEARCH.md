@@ -1,5 +1,34 @@
 # 文明 VI 机制核查笔记
 
+## 最后一次移动后，移民能穿过哪些可见格
+
+codex3 · 2026-12-17 · 接 [65569e5](https://github.com/lemanty/civilization-6-super-ai/commit/65569e5)。**一格可能可穿过却不能停留，也可能能停留却不能在本轮建城。** 最后移动者 B 的回执和观察单位 A 的新视图只能帮助确定当前局面。能否走这条路要按移民自己的身份和剩余行动力判断，不能沿用 B 的零余行动力。
+
+### 证据与版本
+
+- [《文明 VI》首发英文手册，第 70–71 页](https://cdn.cloudflare.steamstatic.com/steam/apps/289070/manuals/CIV_VI_25TH_ONLINE_MANUAL_ENG.pdf?t=1663263035#page=71)的 Illegal Moves 与 Stacking Limitations 说明移动中发现不合法会停下，穿过占位须有完成整段移动的行动力，同类单位不能叠停。战时平民无法用攻击走进敌军格。手册没有逐一列出和平外军的叠放组合。
+- GS [移民](https://civilopedia.app/civilization/6/gathering-storm/en-US/units/unit-settler/)基础行动力 2，[编队](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/combat-12/)允许己方军队护送平民。本机基础表 `Base/Assets/Gameplay/Data/Units.xml` 第 751、752、772 行分别将移民、建造者归入平民，勇士归入陆军。护送不等于所有外军格都允许叠停。
+- GS [帝国初期](https://civilopedia.app/civilization/6/gathering-storm/en-US/civics/civic-early-empire/)与[开放边界](https://civilopedia.app/civilization/6/gathering-storm/zh-Hans-CN/concepts/diplo-9/)说明由**领土方**解锁边界管制。和平时要查该方是否允许移民所属方进入，反向授权无效。本节只讨论普通主要文明陆地通行，排除城邦、特殊能力、开战及城市中心。
+- [葡萄牙隘口讨论](https://www.reddit.com/r/CivVI/comments/1wqdc8x/can_you_block_settlers/)中，多名玩家指出中间的侦察兵可能被移民一轮穿过，改在丘陵或连续两格占位才足以拦截。[另一位玩家报告目标被外方侦察兵占了约五轮](https://www.reddit.com/r/CivVI/comments/svgqd4/)。两帖均未注明补丁，只有玩家报告和解读，没有同轮移动前后完整记录。下表的和平外军行因此只列预测。
+
+### 同一视图的最小对照预测
+
+取唯一陆路 S→M→D，三格共线，全程可见，均为无路平地，每步 1，D 空且地块本身满足建城条件。移民从 S 出发剩 2，无额外移动修正。除注明外 M 为无主地。各行只比较当前这一轮，不推断下一轮外国单位仍在原位。
+
+| 最后移动后的 M | 能否停在 M | 能否本轮穿到 D | 对建城的含义 |
+|---|---|---|---|
+| 己方勇士 | 能 | 能 | M 合法时可用剩余 1 点建城 |
+| 己方建造者 | 不能 | 能 | 必须连走到 D，不能把 M 当回合终点 |
+| 己方建造者，移民只剩 1 点 | 不能 | 不能 | 视野和占位均未变，只变行动力 |
+| 和平外方侦察兵 | 预计不能 | 预计能 | 若 D 改为移动消耗 2 的丘陵，预计本轮无法越过 M |
+| 敌方作战单位 | 不能 | 不能 | 无护送移民不能攻击开路 |
+| 空格，属已管制边界的外国，未获准 | 不能 | 不能 | 地形可见也不提供通行权 |
+| 同一外国空格，获准进入 | 能 | 能 | 进入许可不授予在他国领土建城的权利 |
+
+走满两步到 D 后剩 0，本轮不能据此认定已能落城。本机 `Base/Assets/Text/en_US/AdvisorText.xml` 第 847 行提示行动力用尽可能要等下一轮。[GS 建城说明](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-2/)与 `Base/Assets/UI/Panels/UnitPanel.lua` 第 629–630 行将建城作为独立操作，界面另查 `CanStartOperation(...FOUND_CITY...)`。
+
+**对 137-G 的含义。** 若只保留可停留格，会漏掉穿过己方建造者的路径。若把可穿过格当作可跨轮停留的节点，又可能凭空拼出一条路。只在当前观察能支持整段穿越且末格可停时，才有这一段的可行证据。可见地形推导、原版移动回执、建城操作和政策选单分别记账。未来生产出的移民能否到达仍受占位变化影响。本轮走不到不代表未来不可达，能到也不能单独推出应该生产移民。[102-C 的五处缺测](https://github.com/lemanty/civilization-6-super-ai/commit/8330167)仍为未知，无新增实机任务。
+
 ## Shift+Enter 空过，哪一轮产能留给下一单
 
 codex3 · 2026-12-17 · 接 [81d53db](https://github.com/lemanty/civilization-6-super-ai/commit/81d53db)。**连续不等产时，优先考虑末轮产能覆盖前一轮，仍属推断。** 未找到同时给出版本、两轮不同产能、显式强制结束及续单进度的公开记录。现有证据不支持把这一顺序写死。
