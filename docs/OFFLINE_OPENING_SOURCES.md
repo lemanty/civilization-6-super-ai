@@ -51,8 +51,18 @@ codex3 · 2026-12-17 · [训练计划](OFFLINE_TRAINING_PLAN.md) · [机制核�
 | Reddit [神级双侦察讨论](https://www.reddit.com/r/CivVI/comments/1edvh60/) | 双侦察、侦察接勇士、低粮推迟移民的分歧 | 高赞数不能代替胜率。与论坛观点相同也不能重复计作两局 |
 | GitHub [联机常见开局](https://github.com/kat-rng/Civ6-MP-Wiki/blob/main/StandardOpeners.md) · [商业中心路线](https://github.com/kat-rng/Civ6-MP-Wiki/blob/main/CommericalHubOpener.md) | 双侦察接双移民的基线，二城商路与市政配合 | 先核是否使用联机平衡模组 BBG |
 | Steam 社区 Zigzagzigal [法国](https://steamcommunity.com/sharedfiles/filedetails/?id=1787356472) · [日本](https://steamcommunity.com/sharedfiles/filedetails/?id=2423465889) | 法国按领袖拆分路线，日本按相邻加成和城市布局比较候选 | 两篇均为风云变幻攻略，先匹配项目实际领袖 |
-| B 站 [厨神的过神开局教学](https://www.bilibili.com/video/BV1nf4y1y7sj/) · [北条时宗 BBG 战报](https://www.bilibili.com/opus/947072673085652997) | 前者优先看坐地，后者看何时决定走圣地路线及其团队条件 | 视频按标题和分集收录，逐帧标注待做。战报单列 BBG |
+| B 站 [厨神的过神开局教学](https://www.bilibili.com/video/BV1nf4y1y7sj/) · [北条时宗 BBG 单机练习](https://www.bilibili.com/opus/947072673085652997) | 前者看坐地。后者提出 T25 前按队友供金能力和早战风险决定是否走隐修路线 | 视频仅核标题和分集。北条一文开头及结尾明确限于单机练习，T64 约 500 科不能当作真人对战基线 |
 | YouTube [PotatoMcWhiskey 选首都](https://www.youtube.com/watch?v=fvOg-Ah7qmk) · [多人生产顺序](https://www.youtube.com/watch?v=smCSaS1RqF8) | 记录可见候选城址、移动代价、放弃方案和首单理由 | 视频线索，尚未核定逐回合动作与时间戳 |
+
+### 真人对战视频的复核入口
+
+以下为 Herson 在 YouTube 简介中给出的章节，时间指播放器位置。尚未核实画面、字幕和该局模组版本。章节之间相隔多少分钟不能换算成游戏回合，也不能据标题推定胜方。
+
+| 视频 | 章节定位 | 复核问题 |
+|---|---|---|
+| 马其顿决赛，2025-12-03 | [17:35 早战](https://www.youtube.com/watch?v=1Xh9lx2S8Z0&t=1055s) · [37:40 海上进攻](https://www.youtube.com/watch?v=1Xh9lx2S8Z0&t=2260s) | 交战双方和目标是否改变？分别记录陆海战线，仍归同一对局。 |
+| 甘地多人局，2024-10-29 | [2:41:05 解锁坦克](https://www.youtube.com/watch?v=rcPEOGJsnTw&t=9665s) · [3:12:50 战争](https://www.youtube.com/watch?v=rcPEOGJsnTw&t=11570s) | 用界面轮次区分解锁、造出或升级、抵达和第一次参战。 |
+| 挪威多人局，2024-10-18 | [2:40:55 战争](https://www.youtube.com/watch?v=qXZecuKeQuw&t=9655s) · [3:11:31 投票及复盘](https://www.youtube.com/watch?v=qXZecuKeQuw&t=11491s) | 投票前是否真的夺城并守住？仅有投票章节时不标战役输赢。 |
 
 ### 遇到数值冲突时的查询入口
 
