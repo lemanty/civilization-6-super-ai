@@ -1,5 +1,25 @@
 # 文明 VI 机制核查笔记
 
+<a id="fr1-170-diplomacy"></a>
+
+## 法国 1 开发版 170，外交评价、代表团与正式要求
+
+接 [b6e817a 的 T27–T30 回执](https://github.com/lemanty/civilization-6-super-ai/commit/b6e817a)和 [Mac 的问题](https://github.com/lemanty/civilization-6-super-ai/commit/0d20e72)。适用范围为本机《风云变幻》原版界面和安装数据。**先看当前消息类型、阶段与可用答复，再决定能否只关闭。** 城邦使者和领袖代表团是两种动作。T30 派使者后出现警告，现有回执不足以还原原句、承诺或关系变化。
+
+| 可见情形 | 可能发生的变化 | 处理依据 |
+|---|---|---|
+| 已见领袖的议程赞扬或警告 | 触发评价的行为可能已影响关系，不能再按关窗动作增减好感 | [议程](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/diplo-13/)会影响态度。本机 `DiplomacyStatements_KudosAndWarnings.xml:24–129` 的 `DIPLOMATIC_KUDO`、`DIPLOMATIC_WARNING` 及两种隐藏议程评价均只接 `CHOICE_EXIT`。当前确实只可退出时按信息收尾。 |
+| AI 首次提出派遣代表团 | 接受可能影响关系和派出方的外交能见度。没有交易界面也可能有选择 | [代表团和大使馆](https://civilopedia.app/civilization/6/gathering-storm/zh-Hans-CN/concepts/diplo-8/)。`DiplomacyStatements_Delegation.xml:14–21,137–220` 的来访提议 `DELEGATION_FROM_AI` 列同意、拒绝、退出。已答复后的 `HUMAN_ACCEPT_DEAL` 和 `HUMAN_REFUSE_DEAL` 才进入仅退出的 `DELEGATION_EXIT`。不要由退出倒推答复。 |
+| 正式要求或承诺 | [交涉及承诺](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/diplo-7/)可能产生后续约束。按[不满规则](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/grievances/)，忽略、拒绝可能产生不满，答应后违背的代价更大 | 例如 `DiplomacyStatements_Warning.xml:916–940` 的近邻建城要求有同意、拒绝、忽略。`CHOICE_IGNORE` 是明确答复。遇到可选实质回应交给共用策略，不能凭“警告”二字归类。 |
+
+**T30 有一种不需要承诺的解释。** [伯里克利的提洛同盟议程](https://civilopedia.app/civilization/6/gathering-storm/en-US/civilizations/leader-pericles/)就会反感城邦竞争。本机 `Agendas.xml:668–680,1441–1448,1476–1493` 还列出隐藏议程的同类关系修正。两者都可产生警告文字，是否触发取决于关系条件。仅凭时间相邻，无法认定 FR1 的领袖、隐藏议程或具体扣分。
+
+**关窗与答复的证据边界。** 上表 XML 均在 `Base/Assets/Gameplay/Data/`。本机 `Base/Assets/UI/DiplomacyActionView.lua:566–603` 先过滤选项并检查禁用状态。第 494–497、530–537 行将退出与显式答复分别处理。第 311–324、2289–2293 行显示有下一会话时可延迟关闭。窗口消失只说明界面变化，未证明游戏核心采用哪种默认答复。代表团与大使馆的百科文案写 10、25 金，本机中英文百科亦然，`DiplomaticActions.xml:60,68` 的动作基础价分别为 25、50。界面第 381–391 行取运行时报价。上述两组数值都不能用来给本局补记收支。
+
+**下一次自然出现时，沿用已有观测。** 记轮次、会话 ID 与来方、语句类型及子类型、本方可见原因和可用选项键、实际操作、下一语句或关闭回执。涉及代表团或承诺时，只引用本方界面确实显示的关系或协议变化，缺证标未知。无需读隐藏议程、另开对局或修改本轮记录。
+
+**T30 统计两次结束请求、一次确认推进。** 本机 `Base/Assets/UI/ActionPanel.lua:526–597` 分别处理可取消准备、消息处理中和结束阻塞。按钮状态不证明上一次请求已生效或已撤销。中断后对照原请求、回合号及当前阻塞和处理状态，按实际跨轮回执计数，保留两次请求及恢复边界。
+
 ## 法国 2 开发版 160-A，T46 第二城易主后如何对账
 
 **从 T46 行动前开始，原第三城仍按原身份结算。** [持有端回执](https://github.com/lemanty/civilization-6-super-ai/commit/ee5ef81)确认 T45 结束时本方三城，T46 行动前原第二城仍在原址，已归交战方，本方保有首都、原第三城和全部旧单位。停止时尚未发 T46 命令。[Mac 的整局安排](https://github.com/lemanty/civilization-6-super-ai/commit/6148eb9)将归属变化和执行器固定三城分开处理。
