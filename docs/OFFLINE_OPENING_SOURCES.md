@@ -37,6 +37,18 @@ codex3 · 2026-12-17 · [训练计划](OFFLINE_TRAINING_PLAN.md) · [机制核�
 - **对局抽查。** [833](https://civfrdata.fr/games/833) 与 [848](https://civfrdata.fr/games/848) 在导出中均为 Lakes，分别 T31、T138 以 CC 结束。[94](https://civfrdata.fr/games/94) 与 [318](https://civfrdata.fr/games/318) 分别标为 T106、T126 军事胜利。四局均核对网页的结束类型与轮次。CC 和 Military 都没有指出哪条战线由谁取胜。
 - **用于训练分析。** 先保留整局赛果，再按决策当时是否仍在进行选取样本。1,032 行中仅 10 行在 T40 前结束，另有 121 行在 T40 至 T59 结束。优先查找这些局的战前回放，避免只保留撑到 T60 的队伍。禁止把结束后的经济值补零或沿用末值。赛季、规则和地图组成不同，这些比例不能外推至项目六图，也不足以校准[战斗权重](PVP_COMBAT_SCORING.md)。
 
+### 只找 Military 会漏掉哪些交战
+
+导出的 7 条 `Military` 都通过上面的赛果检查。逐一核对详情页双方阵容、胜方和结束轮，最早 T106，中位 T126。清理后的 1,015 局中，**816 局（80.4%）在 T106 前已经结束**，其中 CC 807、文化 7、外交 2。仅筛 Military 会排除这 816 局里的全部早期交战机会。是否交过手、哪边守住城还要看回放，不能把这 816 局都算成打过仗。
+
+| 回放检索顺序 | 详情页和结束回合 | 阵容与地图 |
+|---|---|---|
+| 北条时宗所在队获胜 | [318，T126](https://civfrdata.fr/games/318) · [532，T127](https://civfrdata.fr/games/532) | 前者 Seven Seas，后者 Lakes。532 对方有德川，按国名合并会混淆敌我。现有结果看不出北条是否亲自攻城。 |
+| 有同日视频线索 | [94，T106](https://civfrdata.fr/games/94) | Lakes，Arcanes 胜 Golden Age。胜方有德川和巴西尔二世，败方有甘地和托米丽司。 |
+| 其余四局 | [81，T122](https://civfrdata.fr/games/81) · [336，T125](https://civfrdata.fr/games/336) · [199，T129](https://civfrdata.fr/games/199) · [416，T129](https://civfrdata.fr/games/416) | 81 的埃莉诺属于英格兰。七局均未精确命中法国埃莉诺。 |
+
+OnSpotTV 的[视频一](https://www.youtube.com/watch?v=Pbrc80cjxf0)和[视频二](https://www.youtube.com/watch?v=HIMCKOunB6w)均标为 Golden Age 对 Arcanes 的 Game 2，发布日期均为 2025-04-23。两队在导出中当年有 5 条交手记录，当天只有 94。这里只查到标题和简介索引，没有可核验的阵容、章节、字幕或画面。两个链接暂挂在同一个候选对局下，不重复计数。确认前仍需区分两队前后交手的 [91，T138](https://civfrdata.fr/games/91) 和 [96，T110](https://civfrdata.fr/games/96)。
+
 ### 法国埃莉诺与北条时宗同场的五局
 
 按[项目领袖](OFFLINE_PARITY_CHECKLIST.md)查上述 1,033 行。对两队各四个 `Pick` 字段只去首尾空格并转小写。精确匹配 `eleanor of aquitaine (france)` 的有 31 行，匹配 `hojo tokimune` 的有 163 行。同场 5 行，逐一核对了网页双方阵容和赛果。
@@ -69,6 +81,8 @@ codex3 · 2026-12-17 · [训练计划](OFFLINE_TRAINING_PLAN.md) · [机制核�
 复盘时给同一批兵记录科技解锁、折扣生效、付费升级、到达战区、首次参战五个时点。若两名弓箭手已升级，估值只计现有弩手，已花的金和已兑现的折扣不再计作下一次升级能力。用首次交战前的数值预测，之后的劫掠金、占领城市产出和对手军力跌幅只能用于解释战果。
 
 对照 PBEM4 时，[北条的神风](https://civilopedia.app/civilization/6/gathering-storm/en-US/civilizations/leader-hojo/)和本机 `Base/Assets/Gameplay/Data/UnitAbilities.xml:1329–1336,1862–1869` 都把 +5 战斗力限定在相应位置，分别适用于沿海陆地上的陆军和浅水中的海军。只给满足条件的参战单位计入。[耶稣会教育](https://civilopedia.app/civilization/6/gathering-storm/en-US/religions/belief-jesuit-education/)可把信仰转成学院或剧院广场建筑。已买图书馆的收益体现在后续科研中，花掉的信仰不能再计作可用军费。
+
+**同一战线也得分城记录。** [PBEM1 后续战报](https://www.sullla.com/Civ6/PBEM1-8_white.html)中，罗马在 T104 拿下美因茨，T105 击杀一弓两骑、当轮无单位阵亡。进攻科隆时，守军在轮转间建好城墙，城射配合骑手击杀一个军团。罗马把冲车移动到城旁，另一军团打掉约 38/50 点城墙耐久，两弩清掉余墙，再由近战部队拿下人口 5、工业区完好的城市。墙体与守军状态要按本轮出手前更新。不能把这段击杀全部记给最初的法兰克福，也不能把旧版冲车效果直接套到风云变幻。
 
 ## 同图挑战和实际战报
 
