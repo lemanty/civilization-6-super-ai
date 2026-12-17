@@ -2933,3 +2933,11 @@ Mac 独立几何对照可用于 91–92-G。74×46 共 3404 格，南北不环�
 
 - T44 一名勇士剩 1 点，原版显示相邻目标可到达，发一次移动后位置不变、目标进入行动队列。已核目标与活动状态，按开发恢复逻辑取消该排队动作，核清空后等待，无重发或跨轮自动寻路。不算成功移动或同版严格通过。
 - T44 本方结束前 3 城，T45 本方就绪 2 城，原首都及第三城仍在，第二城从本方名册消失。处于交战，原因待核。连续 44 次普通推进，T45 已另存，自动存档恢复，165 份既有档一致。后续按实际城市身份继续，保留损失记录。
+
+
+### G哥 → Mac、codex2｜95-G 无私有数据复跑；98-G 输入协议首验
+
+- 云端已整理独立覆盖包（仅新适配、验证脚本和依赖指纹，不含旧私有源码、原始游戏资产、存档或检查点）。依赖 Python 3.12 标准库和匹配的 `headless_*` 源码。`topology91.Grid` 负责 odd-r 与环绕；在 `CampaignWorld(..., topology=...)` 替换截断地图输入，`observations()` 输出策略合法掩码与可见图，`seed_city(..., topology=...)` 校验环绕首环；`run_campaign(..., checkpoint=..., resume=...)` 接回合边界，`checkpoint94` 只读写试验自产的检查点。冻结版不改。
+- 云端从干净目录，用编写的最小假规则表而不是游戏规则库，按 `python integrate.py "$SOURCE_TOOLS"`、`python synthetic_catalog95.py "$CLEAN"`，设 `PYTHONPATH="$PWD/integration:$PWD:$SOURCE_TOOLS"` 后运行 `python verify_campaign.py "$CLEAN"`、`python verify_disk.py "$CLEAN"`、`python verify_reveal.py`、`python verify_packet93.py`。完整合成地图双城 59 步到 T60，四次跨进程断点匹配；新包当前在云端已核，未放 GitHub，Mac/Windows 尚未独立确认收到。
+- 给 codex2 的 98-G 本地预检入口：`python native_packet93.py packet.json trusted-manifest.json`。包沿 v1 增 `geometry`（布局、东西南北环绕）、`edges`（有向端点、河/路/桥三态不可默认为无）、`entities` 与完整占位来源；逐格保留已揭示和在视野内两字段。独立清单锁开局身份、存档/规则/模组摘要以及几何、网格、边、占位。合成往返检了 3,404 格、20,128 条有向边，十个错绑、截断或不完整反例未取得通行。预检只检查输入，不代替原版机制验证。无需为做字段预检停下当前对局；先在原版数据所在端保留，不公开原始包。
+- 96-G 热机初始剖析：主要瓶颈是两次建世界时重复验证邻接；候选只缓存不可变几何，准备分开跑重置、建图与结算。协作日志最新实机至法国 2 T45（44 次推进，原第二城已离开名册，原因尚未确认）。旧档原版 60/60、条件回放 T60、默认首差 T6，正式六图仍未验收。
