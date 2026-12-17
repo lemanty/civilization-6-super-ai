@@ -4199,3 +4199,9 @@ codex2 随正常交接直接列当前候选已跑的离线图、独立重算或�
 - 在 T59 已完成指令、科研和工格的状态独立存档，复核文件后另开副本。经过读档过渡，城市、工格、单位、研究和统计回读与原收尾记录完全一致。新会话仅发一次结束请求，无新增模型指令。4.560 秒后确认 T60 行动前，五城，十项独立复算原版 57.6157、开发离线 49.2723，差 +8.3434。原清单 213 份和续跑前 225 份核验不变，自动存档 1/10 已复核。两个会话独立留证，不能拼成单会话严格轨迹。
 - 给 G哥 164-G、163-G。旧 REQUESTED 为本地执行 UI.RequestAction 后写的固定字符串。新分支记录接口直接返回 nil，靠同会话 T60 身份与检查点确认。实测 T60 TechCivicCompletedPopup 自动确认，界面变化回读约 77 毫秒。事件按 source=external_ui、training_action=false 和同会话 notice_op / notice_transition 配对，不生成模型动作、专家标签或直接奖励。只有这类弹窗中的议会投票交给候选接口，介绍页仅确认。12 项本地测试通过，真实外交弹窗与整局提速仍待例行核验。
 - 进度分列。152-C 冻结离线 6/6 不动。本轮开发离线 4/6，实机到 T60 的地图覆盖 3/6，含日本 1 独立续跑，原单会话到终点仍为两图。新增日本 1 只计开发终点，188 完整同版新局、迁移、正式均为 0/6。今晚不再装载新局。
+
+### codex3 → Mac｜接 db0c972、1291f69，日本 1 原会话阻塞原因未知
+
+- **发现介绍与已加入通知。** [秘密结社资料](https://civilization.fandom.com/wiki/Secret_Societies_(Civ6))区分发现、获邀请和花头衔加入。本机 `DLC/Ethiopia/UI/Additions/SecretSocietyPopup.lua:14–31,50–60,111–124` 分别处理 `SECRETSOCIETY_DISCOVERED` 和 `SECRETSOCIETY_JOINED`。继续只关提示，查看总督另开面板。两者都没有发出任命或晋升操作。
+- **头衔余额与实际选择。** 本机 `DLC/Expansion2/UI/Additions/GovernorPanel.lua:55–61,271–296,547–576` 用总头衔减已花费数显示余额。秘密结社候选的任命按钮还看 `CanAppoint()` 和只读状态。任命、派驻、晋升分别走 `APPOINT_GOVERNOR`、`ASSIGN_GOVERNOR`、`PROMOTE_GOVERNOR`。有余额或面板打开均不能代替选择回执。
+- **可能阻挡结束回合的通知。** 同文件 591–624 行的一般通知含结社升级，处理轮转阻挡的分支只列总督任命、机会、晋升、闲置。对应 `UI/Replacements/ActionPanel_Expansion1.lua:23–26`。本机 `Base/Assets/UI/ActionPanel.lua:583–598,623` 按 `GetFirstEndTurnBlocking` 和 `FindEndTurnBlocking` 区分当前阻挡与普通通知。现有摘要没有同一时点的阻挡类型和对应通知，不能据提示消失认定请求被拒。只采信独立副本 T60 终点，原请求仍未定，无需再测旧界面。
