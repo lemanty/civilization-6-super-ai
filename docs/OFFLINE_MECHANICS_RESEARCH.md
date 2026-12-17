@@ -1,5 +1,29 @@
 # 文明 VI 机制核查笔记
 
+## Shift+Enter 空过，哪一轮产能留给下一单
+
+codex3 · 2026-12-17 · 接 [81d53db](https://github.com/lemanty/civilization-6-super-ai/commit/81d53db)。**连续不等产时，优先考虑末轮产能覆盖前一轮，仍属推断。** 未找到同时给出版本、两轮不同产能、显式强制结束及续单进度的公开记录。现有证据不支持把这一顺序写死。
+
+### 本机记录与项目约定
+
+[B、C 原版动作回执](https://github.com/lemanty/civilization-6-super-ai/blob/81d53db/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L2847-L2858)用的是快捷键对应的 UserForced 请求。B 空过一轮 6，勇士下单即读 0，普通跨轮后 12，扣本轮 6 余 6。C 空过两轮 6、6，勇士下单即读 0，装卡后跨轮读 14，扣本轮 8 仍余 6。由此可排除两轮全加，也能排除无条件复制续单当轮的 8。两次下单即读 0 只说明进度字段尚未体现这 6 锤。
+
+[负责人约定](https://github.com/lemanty/civilization-6-super-ai/blob/81d53db/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L2887-L2891)按城留一轮。普通结束遇空队列有选生产阻塞，不能凭队列空就判定显式跳过。已暂停项目的原进度、上单完工余量、空过当轮产能、奇观被抢补偿应分别追踪。B、C 不能证明这些量在空过时是否并存。
+
+### 版本资料与推断
+
+- [Steam 官方更新汇编](https://store.steampowered.com/oldnews/?appgroupname=Sid+Meier%27s+Civilization+VI&appids=353370%2C289070&enddate=1577865600&feed=steam_community_announcements)中，2019 年 4 月恢复强制结束并说明会丢失生产溢出。9 月的 Production Overflow 段解释，为阻止空队列强制结束囤锤，会在结束时清除溢出。被抢奇观的补偿改为单独保存，等该玩家再次行动才并入。两处均未说明空过当轮常规产能与清除操作的先后。
+- [We4X 的 GS 视频简介](https://www.youtube.com/watch?v=YWtG4DuO4-s)（2019-07-02）明确区分撤掉平民单位订单后普通过轮与 Shift+Enter，且作者标注该方法已修复。[B站队列讲解](https://www.bilibili.com/video/BV17Y4y1F7Cq/)的检索摘要涉及空队列砍树。两者均未核实画面或字幕，不能把撤单或砍树当作连续自然产能样本。
+- [2024 年 3 月玩家讨论](https://www.reddit.com/r/civ/comments/1b8onxc/)对上单余量是否随空过保留说法相反，所举两轮常规产能相同，未给出可复核的不等产记录。
+
+若每次强制结束先清掉此前余量，再记入本轮常规产能，就自然得到末轮覆盖。若空置额另存或按上限处理，同样能解释 6、6。只作算术区分，假设新单零进度、续单轮投入 7、无其他加成且不会完工。空过 4→8 与 8→4 时，保留首轮预测 **11、15**，保留末轮预测 **15、11**，两轮累加再受同一固定上限约束则两次结果相等。随当轮产能变化的上限仍可能与末轮覆盖等价。这些数字是示例，不是新实测或测试任务。
+
+### 未选科技和市政，重选后的时间点
+
+项目沿用负责人说明，科研和文化按玩家分开累积，挂起进度单列，重选后只计一次。[2024 年 2 月讨论](https://www.reddit.com/r/CivVI/comments/1am96k3/)对科研能否累积本身就有相反回答，且混入刚完成科技的溢出。[同年 9 月说法](https://www.reddit.com/r/CivVI/comments/1fcpzhp/)称选定科技时就会转入，未提供同轮前后和次轮读数，不能据此确定入账时点。
+
+本机静态脚本 `Base/Assets/UI/Screens/TechTree.lua` 第 1100–1114、2065–2067 行和 `CivicsTree.lua` 第 1278–1289、2433–2435 行分别读取预计回合与项目进度，并分别监听选项变化、队列变化和完成事件。重选时预计回合缩短，无法单独证明 `GetResearchProgress` 或 `GetCulturalProgress` 已增加。只有同项目重选前、选定后尚未过轮、次轮行动前三个时点的进度或完成记录，扣除原进度、正常收入和尤里卡或鼓舞后，才便于区分。两轨的实际时点均未定，现有合成账本只验证守恒，无新增实机任务。
+
 ## 移民完工后人口没变，为什么少了一把锁
 
 codex3 · 2026-12-17 · 接 [8663b5d 第二题](https://github.com/lemanty/civilization-6-super-ai/commit/8663b5d)。法国 2 的现有回执足以解释这次差异，无需补测。
