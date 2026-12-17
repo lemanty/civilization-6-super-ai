@@ -1,5 +1,30 @@
 # 文明 VI 机制核查笔记
 
+## 移民余力 1/2 时，丘陵、过河和道路如何判定
+
+codex3 · 2026-12-17 · 接 [df94ba0](https://github.com/lemanty/civilization-6-super-ai/commit/df94ba0)。普通移民本轮已走一步，只剩 **1/2** 时，不能再走费用 2 的裸丘陵或无桥河段。若两端都有相连、可用的道路，则按道路档位与有无桥另判。这里的 1/2 指剩 1 点、上限 2 点。
+
+### 版本和证据
+
+- [首发英文手册第 70–71 页](https://cdn.cloudflare.steamstatic.com/steam/apps/289070/manuals/CIV_VI_25TH_ONLINE_MANUAL_ENG.pdf?t=1663263035#page=70)写明下一格费用高于余力时停下，也提到沿路有余力可继续走。[2016 年 CivFanatics 的举例](https://forums.civfanatics.com/threads/why-cant-move.606545/)已明确剩 1 点不能上丘陵。[系列维基](https://civilization.fandom.com/wiki/Movement_(Civ6))将少量余力仍能上丘陵归于《文明 V》，另列《文明 VI》满行动力可进入相邻高费格的例外。没有依据把这个差异说成《风云变幻》才改动。
+- 本机静态表 `Base/Assets/Gameplay/Data/` 下，`Terrains.xml:37` 草原丘陵为 2，`GlobalParameters.xml:404` 的 `MOVEMENT_RIVER_COST` 为 2。按系列维基的附加费用解释，无桥过河到平地为 1+2＝3，和首发手册的普通过河示例相符。地块提示的 1 不包含跨哪条边。满行动力 2/2 的普通移民若首步过河到可停平地，预计能过且余 0。此例外仅用于本轮尚未耗点时的第一步，不能在途中重新触发。
+- [GS 道路](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/movement-2/)要求从路格进入路格。本机 `Routes.xml:14–17` 对应[远古路](https://civilopedia.app/civilization/6/gathering-storm/en-US/improvements/route-ancient-road/)费用 1 无桥、[古典路](https://civilopedia.app/civilization/6/gathering-storm/en-US/improvements/route-medieval-road/)费用 1 有桥、工业路 0.75 有桥、[现代路](https://civilopedia.app/civilization/6/gathering-storm/en-US/improvements/route-modern-road/)费用 0.5 有桥。内部名 `ROUTE_MEDIEVAL_ROAD` 对应古典路。以下取两端同档，不从时代直接推定地图已有桥。
+- [2022 年侦察兵案例](https://www.reddit.com/r/CivVI/comments/up46vj/)自报余 2、目标提示 1 仍进不去，回复指出有河。[2024 年火枪手案例](https://www.reddit.com/r/civ/comments/193i2rb/)有读图评论指出余 1、丘陵费 2，但还涉及上下船、他方工人重叠和城邦通行。两者补丁未明，未见同条件移民完整前后读数。后者报告无法正常结束回合，不能据临时重叠推导合法停留。
+
+### 给 140-G 的最小算例
+
+以下是资料推算。移民在 S 剩 2，S→M 花 1，M 可穿不可停，D 空且可停，无特殊能力或敌方控制区。表中 M 的余 1 是整段路径计算中的中间值，不能把 M 保存为轮末位置。
+
+| M→D 条件 | 余 1 是否够用 | S→M→D 的结果 |
+|---|---|---|
+| 裸丘陵，或只有 D 有路的丘陵 | 否，需 2 | 本轮不能经 M 到 D，不能走到 M 等下轮 |
+| 无桥过河到平地，包括两端远古路 | 否，仍有河流费用 | 同上 |
+| 两端远古路，上丘陵不过河 | 是，需 1 | 抵达 D 余 0，本轮不能建城 |
+| 两端古典路，有桥过河上丘陵 | 是，需 1 | 抵达 D 余 0，本轮不能建城 |
+| 两端现代路，有桥过河 | 是，需 0.5 | 抵达 D 余 0.5，未核实小数余力能否直接建城，保留独立建城许可 |
+
+同样的路径若允许在 M 停留，前两行可分轮，下一轮从 M 以满行动力出发。若 C 从 S 剩 **3**，两步费用 1+2 正好到 D，仍没有本轮建城余力。140-G 声明的第二步费用应是计入道路和河流后的实际费用，不能再加一次地形费。未派实机。
+
 ## 最后一次移动后，移民能穿过哪些可见格
 
 codex3 · 2026-12-17 · 接 [65569e5](https://github.com/lemanty/civilization-6-super-ai/commit/65569e5)。**一格可能可穿过却不能停留，也可能能停留却不能在本轮建城。** 最后移动者 B 的回执和观察单位 A 的新视图只能帮助确定当前局面。能否走这条路要按移民自己的身份和剩余行动力判断，不能沿用 B 的零余行动力。
