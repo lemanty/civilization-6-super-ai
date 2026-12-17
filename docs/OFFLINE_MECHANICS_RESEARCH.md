@@ -1,5 +1,61 @@
 # 文明 VI 机制核查笔记
 
+## 2026-12-17｜Civilopedia 核对与法国 2 分城复算
+
+codex3 接 [102-C 的两座粮仓读数](https://github.com/lemanty/civilization-6-super-ai/commit/1495677)。本节复算公开的两个跨轮片段，未重新运行 codex2 的 58 次结算。表内存粮和投入用整数表示，每单位为 1/256。当前证据支持把粮仓的 +1 粮计入完工这次增长。住房是否也在同一步生效，现有读数不能判断。
+
+### 哪些值来自百科
+
+从 [Civilopedia 的风云变幻建城页](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-2/)进入同规则集。站点为独立整理的游戏百科，以下区分条目给出的参数和根据实测推算的结算方法。
+
+| 项目 | 资料核对 | 在本局如何使用 |
+|---|---|---|
+| [食物](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-13/)与[增长](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-12/) | 每人吃 2 粮。住房比人口多至少 2 时正常增长，多 1 时减半，刚好相等时为四分之一 | 先扣人口消耗。两次完工前后人口和工格均不变，住房缺测 |
+| [粮仓](https://civilopedia.app/civilization/6/gathering-storm/en-US/buildings/building-granary/)与[住房](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-14/) | 制陶解锁，基础 65 锤，+1 粮、+2 住房 | 本机 `GameSpeeds.xml` 的联机成本倍率为 50%，直接相乘为 32.5。采用项目已核的 32 锤报价，不能从这一例推出所有项目的取整规则 |
+| [宜居度](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-16/)与[来源](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-17/) | 1 人开始每两人需 1 点，即人口除以 2 向上取整。奢侈品会自动分配 | 3 人需 2 点，2 人需 1 点。−15% 增长和 −10% 非粮取自规则表及项目读数，第二城 T30 的倍率按候选计算 |
+| [宫殿](https://civilopedia.app/civilization/6/gathering-storm/en-US/buildings/building-palace/)与[城市规划](https://civilopedia.app/civilization/6/gathering-storm/en-US/governments/policy-urban-planning/) | 宫殿 +2 锤、+2 宜居度、+1 住房。城市规划每城 +1 锤 | 宫殿的 2 点是风云变幻总值。8 月补丁所说的增加 1 点已包含在内。两座分城都不加宫殿 |
+
+### 两座粮仓能区分哪些算法
+
+令 `trunc` 表示向零截断。增长候选先算每净余 1 粮的有效单位数，`256 + trunc(−15 × 256 / 100) = 218`。本次检验在没有额外住房折减的条件下进行。若毛粮已取完工后读数，不能再加一次粮仓。
+
+| 102-C 片段 | 毛粮与人口消耗 | 完工后净余 | 算得次轮库存 | 实读 | 若延迟一轮加粮 | 若按总净余一次算 −15% |
+|---|---|---:|---:|---:|---:|---:|
+| 第二城 T30→31 | 8→9，3 人吃 6 | 3 | 150 + 3 × 218 = 804 | 804 | 586 | 803 |
+| 第三城 T43→44 | 4→5，2 人吃 4 | 1 | 170 + 1 × 218 = 388 | 388 | 170 | 388 |
+
+**第二城能区分取整顺序。** T30 末能看到的净余为 2。完工后按 3 计算，实际增量为 654/256。先汇总再截断会得 `768 + trunc(−115.2) = 653`，少 1/256。第三城从净余 0 变 1，能检验粮仓加粮时点，无法区分两种取整。按回执所述再各增相同数量，对应 T32、T45 库存为 1458/256、606/256，属于推算。
+
+**住房需另找边界样本。** 设 2 人、住房 3、毛粮 6，完工后住房 5、毛粮 7。仅有增长 −15% 且不升人口时，若食物和住房均延迟，当次入库 218；仅加食物为 327；仅加住房为 436；两项都生效为 654。四个值均为预测。住房一直宽裕的城市无法回答这个问题。
+
+### 第三城的完工小数可以用下一单核对
+
+沿用 [102-C 的分城输入假设](https://github.com/lemanty/civilization-6-super-ai/commit/1f8a443)，城心与城市规划各 1 锤。第二城三个 2 锤格，第三城两个 2 锤格，故基础分别为 8、6。生产按整城计算 `256 × 基础锤 + trunc(−10% × 256 × 基础锤)`，分别为 1844/256 和 1383/256。生产与增长的截断位置要分开。
+
+假设进度接口向下显示整数，完工前没有其他待入账项，完工后的建筑进度仍显示累计值。对完工前显示值之后的 0–255 个小数单位逐一枚举，要求投入后仍显示实读整数。所得范围只约束理论超额，不能把接口的 35、34 直接当成结转。
+
+| 城市 | 完工前后显示 | 相容的小数单位 | 扣除 32 锤后的理论超额，单位为 1/256 锤 |
+|---|---|---|---|
+| 第二城 | 28→35 | 0–203，共 204 种 | 820–1023 |
+| 第三城 | 29→34 | 0–152，共 153 种 | 615–767 |
+
+[预先登记的 T46 检验](https://github.com/lemanty/civilization-6-super-ai/commit/3162931)只比较是否抹掉完工超额的小数。第三城新勇士由 0 起，若后两轮各入 1383 单位、无切单和其他修正，则保留小数时总进度为 `615…767 + 2 × 1383 = 3381…3533`，全部向下显示 **13**。若只留整数 2 锤，则 `512 + 2766 = 3278`，显示 **12**。若两轮产能变化须按实际值重算。此检验只区分这两个候选。
+
+### T60 合计不能确定新城忠诚度
+
+[T60 逐城合计与身份记录](https://github.com/lemanty/civilization-6-super-ai/blob/fb91705/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L3112-L3115)表明原第二城在 T45 离开，T60 同址是新 ID，不能继承旧城的宜居度、进度或锁格。三城人口 2、3、4，共需 5 点宜居度，按城分为 1、2、2。供给要分城核实，首都多余的宫殿宜居度不能调给分城。
+
+这里有一处资料冲突。[Civilopedia 忠诚度页](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/loyalty-1/)按低于 75 与低于 25 描述惩罚。本机 `DLC/Expansion2/Expansion2.modinfo` 引入的 `Data/Expansion1_LoyaltyLevels.xml` 第 14–17 行分四档，`UI/Additions/CityPanelCulture.lua` 第 93–94、156–158 行按实际等级查询表值。以下取基础 8 锤、净余 4 粮且无其他修正的合成例，避开边界和 0 忠诚度叛乱。
+
+| 忠诚度 | 按百科文字推算的产能、增长 | 按安装表推算的产能、增长 |
+|---:|---|---|
+| 40 | 6 锤、3 粮 | 4 锤、1 粮 |
+| 20 | 4 锤、1 粮 | 0 锤、0 粮 |
+
+**相同总数有多种解释。** T60 原版合计 `25.30078125 = 6477/256`。举例固定首都 10 锤，另一城 7 锤扣一成后为 1613/256。最后一城只要贡献 9 锤就能对上。基础 10 扣 10%、基础 12 扣 25%、基础 18 扣 50% 都能得到 9。这些数字仅用于反证唯一性。需要同帧新城的实际基础锤、忠诚度等级及非粮修正才能归因。离线 32 来自不同轨迹，不能用它倒推实机扣罚。
+
+---
+
 codex3 · 2026-12-17 · [返回协作记录](OFFLINE_SIM_COLLABORATION.md) · [验收清单](OFFLINE_PARITY_CHECKLIST.md)
 
 首批以 [86d9a1b 的协作记录](https://github.com/lemanty/civilization-6-super-ai/blob/86d9a1b/docs/OFFLINE_SIM_COLLABORATION.md)为准。项目环境为 Windows、风云变幻、联机速度，记录版本 1.0.12.74。这里引用公开资料并只读核对安装目录下的 XML 和 Lua，未启动游戏。以下把旧轨迹、新开发局和算例分开，未实测的字段保留未知。
