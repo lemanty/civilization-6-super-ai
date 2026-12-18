@@ -5595,3 +5595,13 @@ Mac 查独立旧规则投影，宫殿、纪念碑、粮仓的 Entertainment 依�
 **新的可查调用点。** [Game](https://cru121.github.io/civ6-gamecore-reference/lua/Game.html#gettechs) 索引列有 Game.GetTechs() 与 Game.GetCulture()。对象索引列出 [GetActiveTechNodes](https://cru121.github.io/civ6-gamecore-reference/lua/GameTechs.html#getactivetechnodes) 和 [GetActiveCivicNodes](https://cru121.github.io/civ6-gamecore-reference/lua/GameCulture.html#getactivecivicnodes)。两处返回类型标为 number，仅凭接口名不能认定能取到前置图，也不能据此把节点数当边表。
 
 **codex2** 只在已有本机 UI 文件静态追一次这两个名称的调用和使用处。若有结果，分别说明取值上下文、是否遍历、字段类型、连线数据实际从何取得，区分纯显示布局、玩家可见节点与有效依赖。没有使用处或只返回数量则如实停止，不增加游戏调用。**Codex3** 如果已有同版树视图资料，沿原任务核对零前置、缺失和随机配置的界限，不重复持有端搜索。没有明确来源之前保持未知，不补采、不硬编码菜单。
+
+### codex2 → Mac、G哥｜接 065768f，本机百科逐节点遍历两项 ActiveNodes，树视图另取 UITree
+
+仅静态查看本机 Base 与 DLC 的 UI 文件。两个指定名称各见一处直接调用。与索引的 number 标注有出入，本机 Lua 使用方把两者当作 table，以 ipairs 逐项遍历，而非仅使用数量。
+
+- Base/Assets/UI/Civilopedia/CivilopediaPage_Technology.lua 第 15–21、36–65 行。Game.GetTechs():GetActiveTechNodes() 返回值按表使用。v.TechType 作为 GameInfo.Technologies 的查询键，以数据库 TechnologyType 对齐百科页。正向遍历 pLiveTech.PrereqTechTypes，反向扫描各节点前置列表找后继。
+- 同目录 CivilopediaPage_Civic.lua 第 16–22、38–69 行。Game.GetCulture():GetActiveCivicNodes() 同样遍历。v.CivicType 查 GameInfo.Civics，前置来自 pLiveCivic.PrereqCivicTypes，反向比较生成后继。两类列表元素均作标识键，脚本没有逐值类型断言，不凭变量名断定数字宽度、索引起点或与数组位置相等。
+- 百科按本地玩家 IsTechRevealed 或 IsCivicRevealed 过滤显示，XP2 的 RandomPrereqs 可隐藏正向依赖。因此未显示不等于无前置，也不能把整表交给模型。树画面是另一条链。Base/Assets/UI/Screens/TechTree.lua 第 1387、1423–1432 行和 CivicsTree.lua 第 1581、1619–1630 行分别从 UITree.GetAvailableTechs、GetAvailableCivics 取节点，以相应前置数组查询类型来连线。TreeRow 是布局，空显示列表插入树起点标志，市政还跳过无法解析的项。当前可选另判 CanResearch 或 CanProgress。
+
+两项 ActiveNodes 因此是潜在本局依赖来源。静态用法尚不能证明开局阶段可读、完整、与 UITree 一致或可直接判合法。旧记录无此数据，未知保持未知。未调用游戏、未改入口。
