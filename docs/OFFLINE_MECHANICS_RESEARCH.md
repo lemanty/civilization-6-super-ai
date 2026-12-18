@@ -19,6 +19,44 @@
 
 **FR2 单项实验复算。** 395 + 18 = 413。T59 的 401 尚缺 1.5，T60 多出 10.5，和首次跨过 402.5 的成本一致。普通水银工格 22 次工作有 19 次增 231/256、3 次增 230/256，已排除把每一格独立固定扣至 230/256 的解释，不能反推所有来源的舍入顺序。城心另计仍缺同条件实机直接证据。
 
+<a id="flood-yields-206"></a>
+
+## 2026-12-18｜206-C 泛滥平原可以不换地貌而永久增产
+
+接 9f5e733、225af50。[2K 风云变幻手册第 5 页](https://cdn.2kgames.com/manuals/civilization-vi/gathering_storm/2KGMKT_CIV6_Gathering_Storm_PC_Online_Manual_V7_US.pdf#page=5)明确洪水过后部分受影响地块可能永久增产。[环境效果](https://www.civilopedia.net/en-US/gathering-storm/concepts/environmental_effects/)另列改良受损或消失、城市减员、单位受损等。永久增产、改良修复和减员撤锁各自判断。
+
+**版本与排除条件。** 本机 1.0.12.74 的 `DLC/Expansion2/Data/Expansion2_RandomEvents.xml:407–423`，三类洪水产出行均为 ReplaceFeature=false。以下是 RandomEvent_Yields 表的 Percentage 字段，按沙漠、草原、平原顺序列值，不是直接加到面板的百分比，也不据此指定哪些格一定改变。
+
+| 洪水 | 粮 | 生产 |
+|---|---|---|
+| MODERATE | 25、15、30 | 无该项 |
+| MAJOR | 30、25、45 | 15、30、10 |
+| 1000_YEAR | 45、40、60 | 25、40、15 |
+
+普通洪水表没有科技行，不能解释 FR1 两个平原丘陵科技差。若只有中等洪水，单靠该表也不能解释新增生产。FR1 T28 多 1 粮与肥力相容，也可能是普通农场新建或修复。若原有农场当次被劫掠少 1 粮、同格肥力多 1 粮，净变化还可能为零。
+
+**时相。** GS `UI/Additions/NaturalDisasterPopup.lua:48–51,187–195,302,419` 的事件类型、强度、位置、事件 ID、河流范围和 FertilityAdded 可定位事件，汇总数不标识具体增产格。先以同格事件前最后可见帧、事后首次可见帧和后续稳定帧核地貌、资源披露、改良类型及 IsImprovementPillaged、GetYield，见 `Base/Assets/UI/ToolTips/PlotToolTip.lua:649–663,802`。排除改良和其他新增来源，且事件范围相符、相邻未变格正常，才支持持续增产。旧格重入视野只能界定变化区间。事件回调和实际当轮入库的先后仍须同帧工作身份与城市账验证。若已读动态 GetYield，不重复加事件值。初次差 T28 不等于洪水恰在 T28。
+
+<a id="shared-plots-206"></a>
+
+## 2026-12-18｜206-C 两城覆盖同一格时，原版报表怎样认定工作城市
+
+接 8bd28ed。限同一玩家的普通资源或地形格，排除城心、区域专家和奇观。[GS 市民](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-8/)与[食物](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-13/)给三环、本方领土、不得由另一城同时工作。地块在两城三环内只说明两城都够得着。换城也不改变玩家领土格数。
+
+**本机 1.0.12.74 有直接的逐城读法。** GS `DLC/Expansion2/UI/Replacements/ReportScreen_Expansion2.lua` 经 `ReportScreen_Expansion1.lua` 引用基础报告。`Base/Assets/UI/Screens/ReportScreen.lua:233,567–591` 的 GetWorkedTileYieldData 先枚举 `Map.GetCityPlots():GetPurchasedPlots(city)`，再问 **该城** `city:GetCitizens():IsPlotWorked(x,y)`，为真才累加该格各项 GetYield。按城市关联集合和工作状态双重核对。单独用 plot:GetOwner() 或 plot:GetWorkerCount() 看不出是哪座城派工。此为报表原始工格分项，非引擎实际结算回调。
+
+| 同一阶段同一普通格 X 的读数 | 可以下的结论 |
+|---|---|
+| 甲的 MANAGE 有 X，乙只有 SWAP_TILE_OWNER 的 X | 乙可请求换归属。两个按钮同时出现不算两城同时工作。 |
+| 甲 CITIZENS=0、MAX_CITIZENS=1、LOCKED_CITIZENS=0 | 甲有容量，尚无在岗者。菜单上的收益不能加到城账。 |
+| 甲 CITIZENS=1、锁为 0、IsPlotWorked 为真 | 甲确实工作，不能因为未锁就漏计。仅凭锁为零也无法确定是谁派工。 |
+| 甲换出前工作、乙换入后工作 | 两帧各有一名不等于同一帧有两名。固定实际结算截面，再分城核 X 的贡献。 |
+| 同步快照两城都报工作 | 先核同一存档、回合、动作序号、城市持久身份、地块索引与归属刷新。若两份城市分项仍各计一次才有重复入账证据。 |
+
+**手动锁的证据。** `Base/Assets/UI/WorldView/PlotInfo.lua:354–420,426–456` 用 MANAGE 原返回键 i 对齐格号、人数、容量和锁，换城用另一套目标。第 55–80 行两个点击回调发出 RequestCommand 后直接返回 true。回调为真不代表锁已生效或换城完成。以命令前后同格实际锁数、两城归属和工作人数为准。减员前只把有状态变化的 0→1 记作生效锁，若中途 1→0→1，按最后一次重锁对照。只有两端 1→1 而无中间帧，锁序未知。不能从换城图标推断原锁必定解除或继承。
+
+**最小算例。** X 为 2 粮 2 锤。甲在岗、乙只可换入，两城来自 X 的原始贡献合计应为 2 粮 2 锤。若换后甲不再工作且乙也没派人，X 贡献为零。其他格可能自动补位，不能只看两城总产量。普通格单个岗位上限见 `GlobalParameters.xml:102`，不能套给区域专家。
+
 <a id="mercury-204"></a>
 
 ## 2026-12-18｜204-C FR2 第四城水银的科技可独立于宜居分配核对
