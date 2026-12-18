@@ -1,5 +1,62 @@
 # 文明 VI 机制核查笔记
 
+<a id="fog-fr1-u294"></a>
+
+## 2026-12-18｜U294 法国 1 首步前多出的 13 格，如何区分视野来源
+
+接 [b0e5b12](https://github.com/lemanty/civilization-6-super-ai/commit/b0e5b12) 和 79dd3f8。限本机《风云变幻》1.0.12.74 常规规则和已公开的开发记录。**T1 同为 33 格不能证明 T2 的视野生成正确。** T2 勇士首步前实机 23 格，离线 10 格，另外 13 格在离线已经探索。首先要解释当前可见集合为何缩小，不能靠把所有历史格变为可见来解决。
+
+### 先按格核来源，再看动作
+
+| 问题 | 依据和判据 |
+|---|---|
+| 玩家此刻知道什么 | 以当前玩家的 `PlayersVisibility` 为准。`IsRevealed` 假且 `IsVisible` 假为未知，两者依次为真、假则是历史迷雾，当前可见时才更新允许观察的动态项。本机 `Base/Assets/UI/WorldViewPlotMessages.lua:212–213` 分查两种状态。沿用项目历史白名单，只保留坐标和已知地形类别。若标志自相矛盾，先核玩家与读数时相。 |
+| 是否看得见某个单位或资源 | `Base/Assets/UI/WorldInput.lua:1041` 对外方单位同时查地格可见和 `IsUnitVisible`。后者判断玩家能否看见该目标单位，不能用来查“这名勇士能看见哪些格”。`ToolTips/PlotToolTip.lua:316` 另查资源披露。三者不能互代。 |
+| 勇士和开拓者各能看到多远 | 本机 `Base/Assets/Gameplay/Data/Units.xml:751,772` 的基础视距分别为开拓者 3、勇士 2。检查落城时开拓者是否已消失、勇士是否移动、是否有其他来源或修正。视距只是上限候选。[2K 手册第 32–33 页](https://downloads.2kgames.com/civilization/vi/manuals/eu/CIV_VI_25TH_ONLINE_MANUAL_ENG.pdf#page=33)另列领土及其外一格。领土含水，以当时已归属的格逐个取邻格并集。 |
+| 为什么同距离也可能看不见 | `Terrains.xml:37–41` 丘陵的 SightModifier 和 SightThroughModifier 均为 1，山脉均为 2。`Features.xml:31–34` 树林、雨林增加穿越视线的阻挡，沼泽没有该项。平地隔林、站丘陵隔平地林、站丘陵隔林丘要分开。[论坛图例](https://forums.civfanatics.com/threads/need-clarification-on-terrain-elevation-in-civ-6.668770/)与[远程攻击视频说明](https://www.youtube.com/watch?v=z7dUEr4K01o)提示起点、中间格和目标高度各有作用。攻击可选目标不能代替玩家视野，斜线两条路径的精确判定未定。 |
+| 暂时视野与探索记忆 | 本机 `DLC/CivRoyaleScenario/Scripts/CivRoyaleScenario_UnitCommands.lua:105–110` 给道路格增加一次视野并标记，`CivRoyaleScenario_StartScript.lua:1204–1211` 按标记减一次。支持按来源撤销，撤去一项时其他来源仍可能覆盖。此为情景脚本的独立例证，未证实普通法国开局另有临时视野。只凭 33→23 不能认定有临时奖励。 |
+
+### 10、19、24 格的条件对照
+
+[fcd6c07 的同帧记录](https://github.com/lemanty/civilization-6-super-ai/commit/fcd6c07)已确认离线两组各 7 格、重叠 4，T2 首步前两端城心及相邻六格均属本方，落城后只剩原勇士。普通六角网格上，两个含中心的一环若同心则重叠 7，中心相邻重叠 4，距离 2 只重叠 1 或 2，更远为 0。故在无环绕重合时，这份记录支持两中心相邻。用轴坐标把城心置于 (0,0)，勇士置于 (1,0)，距离按 `max(|Δq|,|Δr|,|Δq+Δr|)` 枚举。下表为不贴图边、无遮挡、无额外来源的几何上限。
+
+| 来源组合 | 去重格数 | 比 10 格增加 |
+|---|---:|---:|
+| 城心一环与勇士一环 | 10 | 0 |
+| 领土及外一格，勇士仍只看一环 | 19 | 9 |
+| 城心仍只看一环，勇士无阻挡看两环 | 19 | 9 |
+| 领土及外一格，勇士无阻挡看两环 | 24 | 14 |
+
+**只补一侧最多到 19，仍差至少 4 格。** 14 个新增位置可分为仅领土侧 5、仅勇士侧 5、两侧重合 4。若 13 个实机独有格全落在这 14 格内，两侧独有区各至少命中 4 格。进一步，若完整七格领土已生效且手册规则适用，城心二环的 19 格都应在场，余下 4 格须在勇士侧独有区。若丢的是领土侧或重合区，就先查归属、边界、刷新和观察过滤。若任一实机格在并集外，先查源位置、有效视距或其他来源。**不能仅凭 24−23 就认定有一个树林挡格。** 另外，若 T1 只有相邻开拓者和勇士，勇士二环完全包含在开拓者三环内，无遮挡上限为 37，33 也不能确定视野来自谁。
+
+**本例先查离线世界生成。** 两端曾探索集合仍为相同 33 格，离线 10 可见加 23 记忆，实机 23 可见加 10 记忆。离线世界与策略出口已逐格一致，实机额外的 13 格通过了玩家可见查询。可排除“离线世界已看见这 13 格，只在交给策略时丢失”。实机查询还有限定范围，23 是下界。落城后至 T2 首步前缺逐格中间快照，不能指定是哪次回调改变了视野。只复用现有公开记录，无需开全图或另跑一局。
+
+<a id="amenity-allocation-u294"></a>
+
+## 2026-12-18｜U294 宜居度按来源核分配，防止把需求加回供给
+
+### 哪些城市能收到
+
+- **每城需求**沿用[已核人口表](#amenity-201)，普通城市为人口除以 2 向上取整。四开发局原版 563 个城轮相符。当前宫殿提供 2 点，首都需求照算。单城竞技场等本地来源不进入奢侈品分配。
+- **普通奢侈品**按[风云变幻百科](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-17/)与[手册第 50 页](https://cdn.steamstatic.com/steam/apps/289070/manuals/CIV_VI_25TH_ONLINE_MANUAL_ENG.pdf#page=50)，有效的一种通常给最需要的至多四城各 1。同种多份不扩大普通覆盖，贸易后仍可用的品种才计。产地不保证受益。[接通、交易与重复份数](#luxury-201)另列。未见能锁定同缺口时按人口、建城先后、城市 ID 或距离决胜的可靠规则，也未确定多种资源分配次序与重算时点。
+- **例外与区域效果**分开。本机 `Resources.xml:194,208,211–212` 水银容量 4，香水、肉桂、丁香为 6。[蒙特祖玛](https://civilopedia.app/civilization/6/gathering-storm/en-US/civilizations/leader-montezuma/)境内奢侈品额外覆盖两城。[动物园](https://civilopedia.app/civilization/6/gathering-storm/en-US/buildings/building-zoo/)按六格内城市中心判定，同类覆盖不叠加。[国家公园](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/tourism-4/)给所属城 2、最近四个其他本方城市各 1。不能把全部来源汇总后平均分配。
+
+### 用已知数据排除两种误算
+
+1. **总供给和净差额。** 本机 `DLC/Expansion2/UI/Replacements/CitySupport.lua:526–543,558–560` 将 `GetAmenities()` 当实际供给，减 `GetAmenitiesNeeded()` 才是净差。厌战、破产等来源分项用于核对，不从已读总量再扣。FR1 的 A 城 7 条为 2/1，差 +1，增长和非粮均无修正。B、D 城共 11 条为 0/1，差 −1，增长 −15%、非粮 −10%。若把总供给误当净值再加需求，A 会变成 3/1，仍是满意，单看倍率抓不到。B、D 会变成 1/1，错误地消去两项惩罚。这是读数口径的反例，未证明本项目已经采用错误算法。原版与离线有效供给尚未配齐，不能将 11 条当成生产公式错误。
+2. **按受益城对账。** 在同一玩家、同一时相，按资源调用 `GetResourceAllocationCities`，以受益城身份汇总 `AllocationAmount`，同城总和应与 `GetAmenitiesFromLuxuries()` 对照。仅在资源清单完整时判差。旧 FR2 水银 18 个城轮，若每轮均确认国内可用且已分满，16 个四城轮共 64 个受益城次、2 个五城轮共 8 个，合计 72。按每城一律 +1 会算出 74，恰多 2。四城时各有 1，五城时单凭数量无法指定谁没分到。72 是条件结果，不能从城心多 1 科技反推出已接通或已分配。
+
+### 可查的开源资料和公开示例
+
+| 资料与许可 | 可复核的内容与限制 |
+|---|---|
+| [Hemmelfort 中文 Lua 手册](https://github.com/Hemmelfort/Civ6ModdingNotes/blob/aeb4e11dbf310d9ad4f87f7d15d01c229ae856a9/文明6_Lua手册.md#L1086-L1108) · [MIT](https://github.com/Hemmelfort/Civ6ModdingNotes/blob/aeb4e11dbf310d9ad4f87f7d15d01c229ae856a9/LICENSE) | 查询当前可见与曾探索的区别。只参考查询语义，修改可见性的示例不用于开发局。 |
+| [lmwilki/civ6-mcp 地图读取](https://github.com/lmwilki/civ6-mcp/blob/b7b07eab5447fea59364835fa2325003c955cf0c/src/civ_mcp/lua/map.py#L161-L210) · [MIT](https://github.com/lmwilki/civ6-mcp/blob/b7b07eab5447fea59364835fa2325003c955cf0c/LICENSE) | 分别查 revealed 和 visible，但在当前可见判断前已读取所有者和改良，不宜直接沿用到本项目迷雾记忆。[城市读取第 50 行](https://github.com/lmwilki/civ6-mcp/blob/b7b07eab5447fea59364835fa2325003c955cf0c/src/civ_mcp/lua/cities.py#L47-L50)把需求加回供给，与本机 UI 口径冲突。 |
+| [cru121 游戏接口索引](https://github.com/cru121/civ6-gamecore-reference/tree/89311d9c22f1fa6b5feb6a00d2d0e000022923de) · 文档数据 CC BY 4.0、工具 MIT | 对查 [PlayerVisibility](https://cru121.github.io/civ6-gamecore-reference/lua/PlayerVisibility.html)、[PlayerResources](https://cru121.github.io/civ6-gamecore-reference/lua/PlayerResources.html)、[CityGrowth](https://cru121.github.io/civ6-gamecore-reference/lua/CityGrowth.html)。社区整理，不能按方法名推断引擎决胜顺序。 |
+| Infixo Better Report Screen 的[分配表](https://github.com/Infixo/Civ6-Better-Report-Screen/blob/169d59cdddac3c80f6a4829ef063f327b4e6e456/BRSPage_Resources.lua#L383-L397)和[城市供需](https://github.com/Infixo/Civ6-Better-Report-Screen/blob/169d59cdddac3c80f6a4829ef063f327b4e6e456/RealModifierAnalysis.lua#L775-L788) | 与本机 `Base/Assets/UI/Screens/ReportScreen.lua:1227–1239` 一致。该提交未找到明确的仓库级开源许可证，仅作公开阅读参考。读取引擎结果，不实现分配排序。 |
+
+[B站宜居度课程简介](https://www.bilibili.com/video/BV1QY411T76a/)列的常见满意度档位与本机 `Happinesses.xml` 叠加 `Expansion2_Buildings.xml:483–513` 后相符。本次视频仅核公开文字简介，未作逐帧实测证据。
+
 <a id="growth-cost-209"></a>
 
 ## 2026-12-18｜209-C 联机速度升人口扣粮，差 1/256 就能区分 16 和 17
