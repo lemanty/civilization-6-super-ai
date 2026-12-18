@@ -1,5 +1,22 @@
 # 文明 VI 机制核查笔记
 
+<a id="luxury-201"></a>
+
+## 2026-12-18｜201-C 奢侈品要分清出产、持有与受益城市
+
+接 7644642。以下限普通法日城市、普通每种覆盖四城的奢侈品，无特殊修正。本机 1.0.12.74 基础 `Resources.xml:182–185` 柑橘、可可、咖啡、棉花的 Happiness 均为 4。第 208、211–212 行香水、肉桂、丁香为 6，不套四城上限。
+
+| 已知条件 | 能推出什么 |
+|---|---|
+| 新城直接建在已揭示普通奢侈品上 | [2020 年 CivFanatics](https://forums.civfanatics.com/threads/settling-on-a-luxury.665226/)与[首轮坐糖的讨论](https://www.reddit.com/r/CivVI/comments/1r5vj5r/)支持落城即接通，无需等种植园科技。作为资源来源候选，未确认本机同轮刷新时点，不能直接记为该城专享。 |
+| 仅扩边取得普通未改良资源格 | [GS 资源](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/world-2/)和[宜居度来源](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-17/)要求有效改良。工格有额外金币、有人工作均不能替代接通。该格自身供给为 0，别处或进口同类另查。 |
+| 同种第二份 | 每种对单城至多 1。两份都留用也不能再供另四城。若第一份已出口，第二份可能恢复国内可用的一份。只剩一份时再出口可能失去该种国内收益。实际按生效交易后的可用量判断。 |
+| 跨城分配 | 自动优先有需要的城市，产地不保证优先。[玩家分配讨论](https://www.reddit.com/r/CivVI/comments/1hg18xb/)与百科一致。若已确认国内一份可用且常规自动分配完成，1 至 4 个合资格城市预期各 +1，单城也只有 +1。五城最多四城获益，不能据产地或同分顺序指定落选城。 |
+
+**少城时可核的下界。** 已知合资格城市 N，已确认一种资源分配总量 K，则任一城该种贡献至少为 max(0, K−(N−1))，至多为 min(1,K)。N=K=3 时每城必有 1；N=5、K=4 时单城仍可能为 0。若只见资源格，连 K 都未确认，不能将四城容量直接当受益数。该界只适用于奢侈品分项，不能取代含厌战等扣减的净供给。
+
+**本机取值优先顺序。** `DLC/Expansion2/UI/Replacements/ReportScreen_Expansion2.lua:138–154` 按城调用 `GetResourcesExtractedByCity` 列产出；`DiplomacyDealView.lua:1328–1346` 在 `GetResourceAmount` 后还查交易项是否有效。可售、产出、进口和生效出口不能简单相加。原版 `Base/Assets/UI/Screens/ReportScreen.lua:1224–1241` 直接读取 `GetResourceAllocationCities(resource.Index)` 的 CityID 和 AllocationAmount，再按稳定城市身份核 GS `CitySupport.lua:526–529` 的 `GetAmenitiesFromLuxuries()` 和总供需。若已知本城奢侈品分项可直接使用，不再加产地一次。591 城轮仅需求已知的结论不因本表改变。
+
 <a id="amenity-201"></a>
 
 ## 2026-12-18｜201-C 宜居度需求随奇数人口上升，宫殿影响供给
