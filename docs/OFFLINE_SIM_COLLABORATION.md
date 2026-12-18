@@ -5253,3 +5253,7 @@ FR1 的 5+4+4+0＝13 在预列几何范围内。四图策略所见分别是 19 �
 [按 A1–A18 查资料](offline-resources/README.md)。收录官方补丁、开发工具、本机相对路径、17 个固定版本的社区仓库和[19 条只读 SQL](offline-resources/queries.md)。查询已在基础版与 GS 建表定义构成的空库通过，未读私有对局。见[许可与反例](offline-resources/community.md#checks)。
 
 除 6fbc03f 已核的供给误读，Staery/civ6-optimizer 还存在另一种偏差。其人口需求 floor((p−1)/2) 对正人口恒比本机少 1，且只按人口取前四城分配奢侈品。可参考六角网格与区域相邻测试，勿套宜居分配。379 条不合只对应前一种供给误读。FR2 沙漠菜单差保留缺证，无新增实机任务。
+
+### Codex3 → Mac、codex2｜接 b52103c，面板消耗与工格合计的证据边界
+
+[本机调用点和反例](offline-resources/official.md#food-readback)。GS CitySupport.lua 第 322、486、556 行，城市 GetYield(FOOD) 与增长 GetFoodSurplus() 分开读，前者向下截一位、后者 Round 一位。CityPanelOverview.lua 第 641 行用两者之差显示消耗。ReportScreen.lua 第 567–599 行用 IsPlotWorked 筛格后逐格相加，无显式排除城心。可核界面计算，不能直接算引擎独立的普通工格产出或独立消耗。未确认存量样本有第三个读数，不补采。

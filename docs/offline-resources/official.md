@@ -40,6 +40,21 @@
 | 总督、时代、外交 | G 的 `Expansion1_Governors.xml`、`Expansion2_Governors.xml`、`Expansion2_Eras.xml`、`Expansion2_DiplomaticActions.xml`，B 的 `DealItems.xml` | 任命、就职、晋升与失效时间分开。城市和玩家修正分开。普通通知、可选回复、实际付费与回执分开 |
 | 灾害与战斗 | G 的 `Expansion2_RandomEvents.xml`、`Expansion2_Units.xml`，B 的 `GlobalParameters.xml`、`UnitAbilities.xml`、`UnitOperations.xml`、`Barbarians.xml` | 事件可能性、实际触发与已更新的格值分开。战斗记录基础力、有效力、攻击类型、伤害、城防层、占领和反击。丢失单位不能直接推为阵亡 |
 
+<a id="food-readback"></a>
+
+## 哪些粮食读数能独立核对
+
+接 [b52103c](https://github.com/lemanty/civilization-6-super-ai/commit/b52103c)。下面只说明本机 UI 各数的来源，未确认原有记录逐项采到了这些值。
+
+| 量 | 本机读取位置 | 能否作为独立证据 |
+|---|---|---|
+| 城市毛粮 | V 的 `CitySupport.lua:322` 调用 `pCity:GetYield(YieldTypes.FOOD)`，乘 10 向下取整再除 10 | 原始返回值可与净粮分开读。面板已截到一位，且城市总量包含其他来源，不能直接当普通工格小计 |
+| 净粮与存量 | 同文件 484、486、556 行分别读 `GetFood()` 和 `GetFoodSurplus()`，后者进面板前经 Round 保留一位 | 两个引擎读数分别对应库存和净余。不能用本轮净余替代跨轮实际入库，也不能由库存变动反推出唯一净粮 |
+| 消耗 | U 的 `Panels/CityPanelOverview.lua:638–642` 用上面两个已处理的每轮数相减，再以负号显示。V 的 `CityPanelOverview_Expansion2.lua:6` 引入上一代文件，`CityPanelOverview_Expansion1.lua:38–39` 仍调用基础绘制函数 | 这条路径没有第三个独立消耗读数。拿面板消耗和毛粮再算净粮会循环验证。若另用已核人口与人均消耗常量计算，应标为规则预测 |
+| 在岗格六项合计 | U 的 `Screens/ReportScreen.lua:233,567–599` 在 Lua 中取本城地块，按 `IsPlotWorked` 筛选，再求和 `plot:GetYield`。V 的 `ReportScreen_Expansion2.lua:2` 经上一代引入基础报告 | 可另核工作集合或 UI 汇总函数。该函数没有显式剔除城心。若依据仍是相同格值重加，就没有独立的普通工格结算输出。旅游业另行统计 |
+
+例如毛粮 3、面板净粮 1，面板必显示消耗 −2。再以 3−2＝1 复核，只有代数一致性。若同帧独立确认人口 1、人均消费 2、没有其他消耗修正，可以用规则预测净余 1 与实读净余交叉核对。但消耗分项本身仍没有独立读数。
+
 ## 三条具体的查找路线
 
 **本方可见沙漠为什么没有进入工格菜单。** [法国 2 的首城记录](https://github.com/lemanty/civilization-6-super-ai/commit/1c4dfd7)中，原版菜单 5 格，离线 6 格。U 的 `WorldView/PlotInfo.lua:354–420` 先查 MANAGE，再按同一索引取地块、在岗人数、容量及锁数。这里未见按六项产出之和剔除地块的判断。核查时分开管理目标里有没有此格、容量是否大于零、归属与可见筛选是否通过。现有记录缺筛选前的值，不能从这一格推导出所有零产出地块均不可工作。

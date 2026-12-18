@@ -26,7 +26,7 @@
 | A2 移动 | [Q2](queries.md#q2) · [六角几何](community.md#checks) | 同一起点、行动力、边、路桥、占用和命令，比较实际落点与剩余移动 |
 | A3 迷雾与资源 | [可见性判据](../OFFLINE_MECHANICS_RESEARCH.md#fog-fr1-u294) · [Q3](queries.md#q3) | 世界可见、玩家可见、曾探索、目标单位可见和已披露资源分别核 |
 | A4 落城、扩边、开拓者 | [城心](../OFFLINE_MECHANICS_RESEARCH.md#center-components-205) · [购地与工作范围](../OFFLINE_MECHANICS_RESEARCH.md#acquire-work-land-196) | 分开土地归属、工格、锁与产出。同总产出异落点沿用项目口径 |
-| A5 市民、增长、宜居度 | [Q3](queries.md#q3) · [Q4](queries.md#q4) · [人口与余粮](../OFFLINE_MECHANICS_RESEARCH.md#growth-cost-209) | 同城、同帧、同工格。人口变化、当笔入库、扣粮和下一轮可用劳动力分开 |
+| A5 市民、增长、宜居度 | [Q3](queries.md#q3) · [Q4](queries.md#q4) · [粮食读数](official.md#food-readback) · [人口与余粮](../OFFLINE_MECHANICS_RESEARCH.md#growth-cost-209) | 同城、同帧、同工格。人口变化、当笔入库、扣粮和下一轮可用劳动力分开 |
 | A6 队列与经济 | [Q5](queries.md#q5) · [面板与项目](../OFFLINE_MECHANICS_RESEARCH.md#capital-unit-203) | 毛产出、百分比、成本、净入账、库存、旧投入与溢出 |
 | A7 科技、市政与政策 | [Q6](queries.md#q6) · [Q5](queries.md#q5) | 前置、触发、解锁、装卡与生效，保留实际队列及收支 |
 | A8 购买和改良 | [训练与购买](../OFFLINE_MECHANICS_RESEARCH.md#train-buy-197) · [建造者](../OFFLINE_MECHANICS_RESEARCH.md#builder-198) | 资格、支付、造价、格位、改良和次数消耗不可互推 |
