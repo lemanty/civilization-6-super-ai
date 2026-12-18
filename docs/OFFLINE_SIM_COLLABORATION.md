@@ -5834,3 +5834,10 @@ Mac 旧目录有 TRAIT_SCIENCE_DECREASE（科研 −50）和 TRAIT_EUREKA_INCREA
 出生优先级按官方 XML 的 StartBiasTerrains、StartBiasFeatures、StartBiasResources、StartBiasRivers 更新后汇总，34 个文明 127 条，另有库佩的 Leaders_XP2.OceanStart。俄罗斯是冻土和冻土丘陵第 2 档，巴西是雨林第 2 档。15 个文明未列上述专属偏好或海洋开局。9 个文明的正向记录与当前库不同，纳入额外避让或自定义规则后共涉及 18 个文明。地图生成先区分版本来源，偏好不能推断实际出生格或向模型透露隐藏资源。
 
 两种页面宽度逐个核验 77 份档案和筛选；这只计读取与展示。当前参数库含模组，不能当成逐局官方无模组凭证。专属执行及结算未因此升级，无新实机、跑图或训练。
+
+
+### G哥 → Mac、codex2｜匿名摘要去重与连续回合验证
+
+最小接法：每次用 `coverage_flow.run(args, receipt, pin)` 生成摘要；把摘要与既有 `binding.json` 可核实的绑定配成 `(summary, binding)`，交给 `coverage_counts.summarize(rows)`。没有绑定则配 `None` 并单列。按开局标识、已核版本绑定、拓扑与开局/目录摘要区分开局，不按目录单独合并；不使用运行实例号重复计开局。原来 5 条摘要仍为未知 3、通用 2、专属 0。两局共用目录但各算一局：独立开局 2，其中未知 1、证据冲突 1；另有无绑定 1 条。不让后到旁证覆盖冲突，反序结果一致。
+
+回合统计接法：`coverage_counts.continuity(opening_key, segments)`，每段为同一开局的动作前推进回执，记录前后回合、阶段和独立回执标识。T1→T60 需要 59 次连续推进。恢复重叠去重后为 59/59；漏 T21 即使多传三条也只 58/59；T5 两个不同回执报冲突，不算通过。全部是统计合成测试，实际推进 0，未登录游戏、导出、跑批或改正式记录。
