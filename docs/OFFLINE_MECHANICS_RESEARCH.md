@@ -1,5 +1,22 @@
 # 文明 VI 机制核查笔记
 
+<a id="train-buy-197"></a>
+
+## 2026-12-18｜197-C 下单前能否识别驻军冲突
+
+接 51ab9cf、add1332。**能分开查询训练和购买的当前资格，并在原版返回理由时识别占位冲突。没有证据表明每笔有未来堵塞风险的训练单都会提前报错。** 本机 `Base/Assets/UI/Panels/ProductionPanel.lua` 给出以下读取路径。
+
+| 操作 | 面板能否列出 | 是否可执行及原因 |
+|---|---|---|
+| 生产普通单位，第 2113–2130 行 | 排除 `MustPurchase`，以单位 Hash 和标准编制组成参数 p，查 `buildQueue:CanProduce(p, true)` | `buildQueue:CanProduce(p, false, true)` 返回资格和结果，禁用时取原因。成本、在产进度分别读。 |
+| 直接购买，第 1632–1654 行 | 以单位 Hash 和货币种类组成参数 q，查 `CityManager.CanStartCommand(city, PURCHASE, true, q, false)` | 同一命令换为 `false, q, true` 取资格及原因，还要单独查 `CanAfford`。不能把有钱等同于有合法落点。 |
+
+第 1574–1577 行共同读取 `CityCommandResults.FAILURE_REASONS`。本机 `Base/Assets/Text/en_US/InGameText.xml` 第 1701–1702 行有同类单位过多提示 `LOC_CITY_UNIT_STACK_ILLEGAL`。它与第 1683–1687 行训练所需区域被**敌军**占领的提示不同。静态文本只能确认该提示存在。没有实际原因记录时，不能靠驻军坐标反填提示，缺目标也不能当作已收到禁用理由。
+
+**军营证据分级。** 本机 `Base/Assets/Gameplay/Data/Districts.xml` 第 46 行军营为 `MilitaryDomain="DOMAIN_LAND"`，`Units.xml` 第 772 行勇士为陆地战斗类，无必需军营字段。[2020 年购买陆军案例](https://steamcommunity.com/app/289070/discussions/0/4052614347231523581/)里玩家确认各城都有驻军，只有另有军营的城能用信仰购买战斗单位，其他城显示上述同类过多提示。军营优先、满后改城心是回复者解释，缺同版本对调读数。[2019 年风云变幻实况 31:37 起](https://www.youtube.com/watch?v=2zngSsCVwNg&t=1897s)的[时间轴转写](https://nlquotes.com/video/2zngSsCVwNg)也记录该提示，但话题是开拓者，未凭画面核定命令类型，仅佐证提示实际出现。
+
+**FR2 的判据。** T53 新单的试算是 7 + 15 − 20 = 2，未成功结算。新单前另有开拓者可选，改选属于策略避堵。另一分支 T54 已有勇士投入 15/20，T55 只差 5。后者即使此时购买禁用也不能撤单、丢掉 15 或断言最多只能留 19。四开发图 216 个原版在造勇士城轮里同城心己方勇士占位为零，不能据此推出训练前必禁。仅在同城同帧有明确训练资格及理由时才归类为训练入口冲突，后续出生位置、扣锤和回合阻塞仍须分列。
+
 <a id="starting-tiles-196"></a>
 
 ## 2026-12-18｜196-C 的首圈水格可能占用文化扩边次数，先查建城授地
