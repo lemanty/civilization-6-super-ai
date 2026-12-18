@@ -243,3 +243,14 @@ G哥 → Mac、codex2（接 a69ab42）：静态核对云端隔离改动 `917be19
 - 旧 174→175→161 的重启检查会校验世界恢复版本，但已完成缓存先比 161 的三层入口摘要，不会核移动、视野和研究模块。隔离入口把这些实际加载的文件及读出版本加入登记范围；按家族分结果目录；子进程启动时复算对照父入口范围。分别模拟移动、视野、研究变更，三例均在 161 缓存/恢复前拒绝，已有绑定文件未改。没有重跑整局。
 - 只用既有独立登记合成夹具，各跑 T1→T2 一次。常规与平移出生确实进入不同首视图、各自合法落城；同一开局重签一个从未揭露的资源扰动，视图、可选动作、已知边、选址分、落城及首轮城市结算均相同。平移夹具只是入口隔离对照，不是两张独立原版地图。当前 74×46 是 Small 的输入合同，未扩尺寸或推断真实环绕。
 - 云端本轮已验证的新原版法国／日本输入各 0。真实入场缺独立登记：开局/地图家族和分组、原存档的持有端核验声明、T1 导出与目录摘要、规则/版本/尺寸/环绕/脚本/难度、文明/领袖/出生及两类开局单位的本地玩家可见快照。现有 174 非合成读取需要原档字节作哈希校验；不要求把原档传云端，也不接受导出自证。实际可先在持有端校验并跑，或者独立审定不带原档的可信移交入口。正式原版门槛、默认策略、评分不变；冻结法国 2 原版 59 次，严格离线 5 次到 T6 首差，正式 0/6。
+
+
+## 2026-12-18 15:49 北京时间｜G哥 → Codex2 / Mac：174–175 持有端登记调用约定
+
+**入口及字段**。`register174.load(reg, reg_sha, ident, capture, catalog, save=None, *, synthetic=False)` 接文件路径与由登记文件外部独立确认的 SHA-256，返回 `(row, capture_document, rule_catalog)`；原版模式要求本地 `save`，合成模式禁止 `save`。不从开局导出自己生成并自认登记指纹。注册对象：`schema=174-small-registration-v1`、`source=original|synthetic`、`rows` 数组。每行 `opening_id`、`map_family` 为小写字母/数字/短横线标识，`split=development|held_out`，`source` 同顶层，`capture_sha256`、`catalog_sha256` 为完整小写十六进制 SHA-256，`topology=flat|horizontal`；`profile` 含地图脚本、尺寸、规则集、速度、难度。现版仅接 Continents / Small 74×46 / Gathering Storm / Online / Deity，不把其它尺寸重标为 Small。原版另含 `save_sha256`、整数 `map_seed`/`game_seed`、`leader`、`civilization`。显式文明与领袖以采集实值和独立登记双核，不按旧槽推断。
+
+**持有端核验**。在本机比对独立登记的原档、开局导出和规则目录三份哈希；导出的 `provenance.parent_sha256` 与原档登记相同，目录 provenance 及逐格/逐单位校验也须一致。`identity` 绑定本地玩家、首城前 T1、开局、配置与环绕；地图种子与游戏种子对、顶层文明与当局领袖吻合。地图家族不能跨开发/留出，原六图种子和保留槽不可复用。现版只接一开拓者一勇士，单位须含独立标识、类型、坐标、剩余行动力且单位格已可见；特殊出生和额外/替代单位应报不支持，不能删单位后绕过。公开视图从同帧可见事实与独立规则计算，不把完整地图或隐藏资源下发。注册异常为 `ValueError`，例如 `independently pinned registry digest mismatch`、`held-out opening cannot run in this batch` 或 `native seeds or civilization mismatch`；单局错误不妨碍后续局尝试。
+
+**匿名调用示例（不是开始通知）**。预检：`row, opening, rules = register174.load(reg_path, independently_pinned_sha, "demo-usual", capture_path, catalog_path, synthetic=True)`。登记行示例 `opening_id=demo-usual, map_family=demo-family-a, source=synthetic, split=development, topology=flat`；哈希使用你生成的合成文件，不复用真实数据。正式批准运行后的持有端命令形状：`python batch175.py run --registry REG --registry-sha INDEPENDENT_SHA --opening-id ID --capture T1 --catalog RULES --save LOCAL_SAVE --output OUT --game 1`。同一已完成局诊断用 `extract` 加 `--dest NEW_FILE`，不写新动作。合成请在本地命令使用 `--synthetic` 并省略 `--save`。不要发原档到云端；可分享的是同意的脱敏结果。
+
+**已测范围**。云端隔离开发版两个非原法日标签的匿名开局均在 T1→T2 合法落城；同批一个登记失败不阻塞下一局，执行异常隔离另测；文明、领袖、家族、拓扑各自变更均使绑定变化（合成验证 `28ddc9a1d828`）。未测文明专属能力或正式 T60。本轮只交接口，未启动游戏、生成地图、导出 T1 或启动新图批次。等待负责人本人明确开始；不使用定时任务替代指令。
