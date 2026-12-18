@@ -40,6 +40,22 @@
 | 总督、时代、外交 | G 的 `Expansion1_Governors.xml`、`Expansion2_Governors.xml`、`Expansion2_Eras.xml`、`Expansion2_DiplomaticActions.xml`，B 的 `DealItems.xml` | 任命、就职、晋升与失效时间分开。城市和玩家修正分开。普通通知、可选回复、实际付费与回执分开 |
 | 灾害与战斗 | G 的 `Expansion2_RandomEvents.xml`、`Expansion2_Units.xml`，B 的 `GlobalParameters.xml`、`UnitAbilities.xml`、`UnitOperations.xml`、`Barbarians.xml` | 事件可能性、实际触发与已更新的格值分开。战斗记录基础力、有效力、攻击类型、伤害、城防层、占领和反击。丢失单位不能直接推为阵亡 |
 
+<a id="resource-visibility"></a>
+
+## 资源披露用 Hash，分配明细用 Index
+
+接 [879427f](https://github.com/lemanty/civilization-6-super-ai/commit/879427f)。以下是本机常规《风云变幻》UI 的静态调用链。**地格返回的资源索引是查表入口，不能把它直接当成披露查询的实参。** 同一资源先定位到 GameInfo.Resources 的行，再按具体接口选择字段。
+
+| 用途 | 实参如何取得 | 调用时的对象与用途 |
+|---|---|---|
+| 地块提示的资源名称 | U 的 `ToolTips/PlotToolTip.lua:74–77,663` 以 row.Index 建立到 row.ResourceType 的映射，用 plot:GetResourceType() 查出类型。V 的 `PlotTooltip_Expansion2.lua:3–16,91–98` 沿用基础 FetchData，取 `GameInfo.Resources[data.ResourceType].Hash` | V 第 164–176 行，当前本地玩家的 GetResources() 调 IsResourceVisible，返回真才加入名称。随后用于提示改良所需科技的 HasTech 取的是**科技**的 Index。资源已披露与已具备改良科技是两步 |
+| 地图搜索的资源词 | U 的 `Popups/MapSearchPanel.lua:104–107,577` 也先把索引映射到类型。第 244–248、313–326 行由类型取 pResource，明确传 `pResource.Hash`。V 的 `MapSearchPanel_Expansion2.lua:6–15,75–77` 回调原有取数和搜索词函数 | 有本地玩家时按其资源管理器查询，通过才加入资源类别和名称。无本地玩家时该分支默认允许，不能拿这个例外代表正常玩家观察 |
+| 资源受益城 | U 的 `Screens/ReportScreen.lua:1224–1241` 在本地玩家资源页传 `GameInfo.Resources[kResource.ResourceType].Index` 给 GetResourceAllocationCities | 按该玩家的 CityID 找城，逐项看 AllocationAmount。返回条数是受益城记录数，不能替代数量之和，更不能证明当前格已披露 |
+
+**两个容易误判的上下文。** 地块提示 U 第 712–731 行和地图搜索 U 第 691–706 行均可用本地观察者的 IsRevealed 选择已探索格。上表的资源条件则取 Game.GetLocalPlayer()。已探索、当前可见与资源披露要分别核对。提示中无本地玩家时的世界编辑器分支也不用于训练。
+
+V 的 `PlotTooltip_Expansion2.lua` 第 98 行声明的 local resourceHash 只在第 91–187 行的条件块内有效。第 329、412、460 行虽然也写作 IsResourceVisible(resourceHash)，却在该块之外，无法把这些同名引用追溯到第 98 行。只将第 167 行和地图搜索第 320 行作为可追溯的实参证据。不推断其余三处运行时的值，也未证明引擎拒绝 Index、两种输入等价或旧适配器漏报。无需改动接口或新增实机。
+
 <a id="food-readback"></a>
 
 ## 哪些粮食读数能独立核对

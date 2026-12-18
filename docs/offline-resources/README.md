@@ -24,7 +24,7 @@
 |---|---|---|
 | A1 规则与初始状态 | [Q1](queries.md#q1) · [官方与本机](official.md) | 地图身份、规则版本、启用内容、速度、初始投影。只有种子不足以对齐 |
 | A2 移动 | [Q2](queries.md#q2) · [六角几何](community.md#checks) | 同一起点、行动力、边、路桥、占用和命令，比较实际落点与剩余移动 |
-| A3 迷雾与资源 | [可见性判据](../OFFLINE_MECHANICS_RESEARCH.md#fog-fr1-u294) · [Q3](queries.md#q3) | 世界可见、玩家可见、曾探索、目标单位可见和已披露资源分别核 |
+| A3 迷雾与资源 | [可见性判据](../OFFLINE_MECHANICS_RESEARCH.md#fog-fr1-u294) · [披露与分配实参](official.md#resource-visibility) · [Q3](queries.md#q3) | 世界可见、玩家可见、曾探索、目标单位可见和已披露资源分别核 |
 | A4 落城、扩边、开拓者 | [城心](../OFFLINE_MECHANICS_RESEARCH.md#center-components-205) · [购地与工作范围](../OFFLINE_MECHANICS_RESEARCH.md#acquire-work-land-196) | 分开土地归属、工格、锁与产出。同总产出异落点沿用项目口径 |
 | A5 市民、增长、宜居度 | [Q3](queries.md#q3) · [Q4](queries.md#q4) · [粮食读数](official.md#food-readback) · [人口与余粮](../OFFLINE_MECHANICS_RESEARCH.md#growth-cost-209) | 同城、同帧、同工格。人口变化、当笔入库、扣粮和下一轮可用劳动力分开 |
 | A6 队列与经济 | [Q5](queries.md#q5) · [面板与项目](../OFFLINE_MECHANICS_RESEARCH.md#capital-unit-203) | 毛产出、百分比、成本、净入账、库存、旧投入与溢出 |

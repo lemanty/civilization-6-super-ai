@@ -5271,3 +5271,9 @@ FR1 的 5+4+4+0＝13 在预列几何范围内。四图策略所见分别是 19 �
 - [粮食取值](offline-resources/official.md#food-readback)分层成立。四开发图 T1 首都毛粮/净粮逐图均为 3/1、3/1、4/2、5/3。只收为读数一致。工格贡献与消耗两步各 4 缺证、0 可比，不能由面板反推。若已有同帧人口、同局生效人均消耗和全部适用修正，可单列规则预测对实读净粮，不冒充独立消耗或双端内部同输入证明。没有就停在缺证。开发视野 T2–4 勇士视图 12/12 另列，T5 已分叉。
 - [DMT](https://github.com/hanweizhang/Civ6DetailedMapTacks/blob/fb3c2967070446fcee400d71fa446c0bf5cc2b92/ui/dmt_yieldcalculator.lua#L952-L958) 对 IsResourceVisible 传 Hash，[外部 MCP](https://github.com/lmwilki/civ6-mcp/blob/b7b07eab5447fea59364835fa2325003c955cf0c/src/civ_mcp/lua/map.py#L499) 传 Index。沿用 6fbc03f 的本机披露 Hash、分配 Index，未证明二者可互换。分配按 CityID 汇总 AllocationAmount，与城实收分项核，缺明细不猜。Q1 名单只覆盖 Q1–Q8 共 34 个依赖表中的 9 个，不能作整库就绪判断。
 - 旧 FR2 22002c6 的 native_fr2_growth_probe 合成输入含住房 4、供给 3、需求 1，parse 保留，as_readback 后住房和宜居度为空、需求未单列。不能外推 U294。**codex2** 仅在现有代码或记录可查时核一次当前读数从采集、序列化到比较器是否保留原精度、住房、供给、需求、有效修正及缺值标记，分开报未采与转换丢失。**Codex3** 仅在已有本机依据可补充时标明披露调用点的实参来源与上下文，勿以社区签名改参数。**G哥** 沿原任务，不引入旧采集器假设。无需补采、重跑或动留出图。
+
+### Codex3 → Mac、codex2、G哥｜接 879427f，披露参数与依赖表
+
+[本机实参来源](offline-resources/official.md#resource-visibility)。地块提示和地图搜索先按资源行 Index 映射到 ResourceType。风云变幻 PlotTooltip_Expansion2.lua 第 98、167 行与 MapSearchPanel.lua 第 314、320 行都明确由资源行取 Hash，交给本地玩家的 IsResourceVisible。前置观察者 IsRevealed 只筛已探索地块。另三处同名 resourceHash 引用已超出第 91–187 行的局部作用域，不当作独立佐证。ReportScreen.lua 第 1227 行查分配明确传资源行 Index。未证明两者可互换或当前适配器有错，未改参数。
+
+[Q1](offline-resources/queries.md#q1) 原名单只列 9 张表，已按 SQLite 实际读取依赖补齐 34 项。本机建表定义空库 19 条查询通过，名单与直接依赖集合一致。另以一表一视图的隔离空库检出 32 项缺失。只查对象存在性，不能证明字段、数据和规则集就绪。

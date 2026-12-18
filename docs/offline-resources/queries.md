@@ -9,18 +9,28 @@
 ## Q1　先确认数据可用范围
 
 ```sql
-SELECT name FROM sqlite_master
-WHERE type IN ('table','view') AND name IN
- ('GlobalParameters','GameSpeeds','Units','Units_XP2','Resources',
-  'Happinesses','RandomEvent_Yields','District_Adjacencies','PolicyModifiers')
-ORDER BY name;
+WITH required(name) AS (VALUES
+ ('Adjacency_YieldChanges'), ('Boosts'), ('Buildings'), ('CivicPrereqs'),
+ ('Civics'), ('District_Adjacencies'), ('District_TradeRouteYields'),
+ ('Districts'), ('DynamicModifiers'), ('Feature_Removes'), ('Features'),
+ ('GameSpeeds'), ('GlobalParameters'), ('Happinesses'), ('ModifierArguments'),
+ ('Modifiers'), ('Policies'), ('PolicyModifiers'), ('RandomEvent_Damages'),
+ ('RandomEvent_Yields'), ('RandomEvents'), ('RequirementArguments'),
+ ('RequirementSetRequirements'), ('RequirementSets'), ('Requirements'),
+ ('Resource_Harvests'), ('Resource_YieldChanges'), ('Resources'), ('Routes'),
+ ('Technologies'), ('TechnologyPrereqs'), ('Terrains'), ('Units'), ('Units_XP2')
+)
+SELECT r.name, COALESCE(m.type, 'missing') AS object_type
+FROM required r LEFT JOIN sqlite_master m
+  ON m.name = r.name COLLATE NOCASE AND m.type IN ('table','view')
+ORDER BY r.name;
 ```
 
 ```sql
 SELECT GameSpeedType, CostMultiplier FROM GameSpeeds ORDER BY GameSpeedType;
 ```
 
-表中有联机速度不代表某局采用联机速度。实际速度来自同局配置。资料片专属表存在也不代表所有 DLC、模式和模组都已正确绑定。
+首条查询逐项列出其余查询直接依赖的 34 个表名，缺少的标为 missing。即便全部存在，也只说明对象名称齐全，不能保证列、视图依赖、数据行和启用规则正确。表中有联机速度不代表某局采用联机速度。实际速度来自同局配置。
 
 <a id="q2"></a>
 
