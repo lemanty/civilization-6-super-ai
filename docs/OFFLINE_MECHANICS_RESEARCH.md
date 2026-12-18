@@ -1,5 +1,24 @@
 # 文明 VI 机制核查笔记
 
+<a id="acquire-work-land-196"></a>
+
+## 2026-12-18｜196-C、178-G：文化能到五环，买格和工作各限三环，陆地另算
+
+接 88ad682、f0049ba。下列距离均按对应城心的六角格距离。限常规《风云变幻》开发局。安装表是范围证据，不保证具体地块当回合会被选中。
+
+| 环节 | 可保留的规则 | 水格和重叠的处理 |
+|---|---|---|
+| 本城文化自然扩边 | 本机 `Base/Assets/Gameplay/Data/GlobalParameters.xml` 第 436 行 `PLOT_INFLUENCE_MAX_ACQUIRE_DISTANCE=5`。四、五环仍可取得。[玩家记录](https://www.reddit.com/r/civ/comments/1895idj/)吻合。[文化炸弹的三格限制](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/culture-5/)另列。 | 第 444 行 `PLOT_INFLUENCE_WATER_COST=25` 和[水上资源取得讨论](https://www.reddit.com/r/Civilization6/comments/16uubqc)支持保留水格候选。25 不能直接当作额外文化或金币。两城均可接近同一无主格时，只允许一次受领，第二笔按当时权属重看。 |
+| 金币买格 | 同表第 94 行 `CITY_MAX_BUY_PLOT_RANGE=3`，按购买城判断，另一城近不能替它扩大半径。仍须查该城可购目标和支付能力。 | 近岸水格可买。原版 `Base/Assets/UI/WorldView/PlotInfo.lua` 第 272–303 行先取 PURCHASE 目标，再按特定区域或奇观叠加放置筛选，钱不够可显示禁用。港口界面缺按钮不能推出普通买格也禁。 |
+| 普通市民工作 | 本机 `Base/Assets/Text/en_US/Civilopedia_Concepts_Text.xml` 第 54、180 行和 GS [市民](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-8/)、[食物](https://civilopedia.app/civilization/6/gathering-storm/en-US/concepts/cities-13/)一致，限本方三环内可工作格，奇观占格除外。未找到可用买格参数代替的依据。 | 同目录玩法表 `Terrains.xml` 第 51–63 行普通海岸为水，基础 1 粮 1 金。工作不要求陆地。两城覆盖不等于两城可同时工作。PlotInfo 第 366、436 行分别查询 MANAGE、SWAP_TILE_OWNER，先看归属与有效操作，再看劳动力，换城不增加国土。 |
+| 项目终点陆地 | [原版采集回执](OFFLINE_SIM_COLLABORATION.md)按终点全图当前归属为本方且非水格逐格计一次。无城距、可工作或可见要求。 | 四环自有陆格也计，水格即使在工作也不计。不把全图核算信息回灌策略。 |
+
+前三个数值在安装 DLC 的 XML/SQL 中未见常规风云变幻改写。印尼高棉情景有单独距离配置，不套用。水格取得有玩家佐证，具体接边条件、先后次序和同分选择仍以本机目标为准。
+
+**最小反例。** 单城，三环外紧邻本城边界的无主普通四环陆格可自然取得。取得前该城不能买，取得后不能工作，陆地仍增 1。反向例是已受领且能工作的二环普通海岸，陆地增 0。因此“授地后必进工格菜单”只对满足工作资格的子集成立。
+
+**对 FR1 的影响。** 196-C 的 9 个余额足够却无候选的城轮只说明三环安全陆格集合为空。可从已有记录区分是否还有水格、四五环、未满足观察条件或被另一城先取得的格。仅凭该数不能判定文化扣费失败。42 − 29 = 13 是两条轨迹的终点净差，15 是开启轨迹的扩边笔数。若这 15 笔都新增陆格，其他陆地净变化相对关闭轨迹便为 −2。落城初始圈与已扩地重合就可能产生这种差额，也可能是落城位置或时机改变。未有两轨迹逐次新增集合，不能断言漏计两格。这里不追加实机。
+
 <a id="border-sight-178"></a>
 
 ## 178-G、196-C｜新增领土、当前视野和已公开收益
