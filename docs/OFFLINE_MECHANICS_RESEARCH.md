@@ -1,5 +1,24 @@
 # 文明 VI 机制核查笔记
 
+<a id="magnus-193"></a>
+
+## 193-C｜马格努斯的给养保障何时能解释免扣人口
+
+接 [51a92bf](https://github.com/lemanty/civilization-6-super-ai/commit/51a92bf)，Windows Steam 1.0.12.74（1331792）《风云变幻》。**先判开拓者能否下单，再判城市是否享受免扣。** 本机 `Base/Assets/Gameplay/Data/Units.xml:751` 将最低人口 `PrereqPopulation=2` 与人口成本 `PopulationCost=1` 分列。[开拓者](https://civilopedia.app/civilization/6/gathering-storm/en-US/units/unit-settler/)通常完工扣一人。[给养保障 Provision](https://civilopedia.app/civilization/6/gathering-storm/en-US/governors/governor-promotion-resource-manager-expedition/)关闭该城训练开拓者的人口消耗，未见它改写最低人口。常规训练入口仍按至少两人筛，再以当时合法菜单为准。免扣不能自行放行一人口订单。
+
+| 区分的状态 | 可核查依据 | 仍不能推出什么 |
+|---|---|---|
+| 已任命、已派驻 | `DLC/Expansion2/UI/Additions/GovernorPanel.lua:536,547–576` 分开取总督、任命、派驻和晋升。用 `GetAssignedCity()` 核是否就是生产城 | 拥有马格努斯不代表任一城市都有免扣 |
+| 已就职、未失效 | `GovernorSupport.lua:72–94` 先看 `GetNeutralizedTurns()`，再区分未派驻、在途与 `IsEstablished()`。[总督介绍](https://civilopedia.app/civilization/6/gathering-storm/en-US/governors/intro/)及本机 `Text/en_US/Expansion1_Civilopedia_Text.xml:197` 明示基础和晋升能力在就职后被动生效 | 仅有派驻回执或正在就职的头像不足以确认受益 |
+| 已有正确晋升 | `GovernorPanel.lua:322,368` 用 `HasPromotion` 核持有。简中 `Text/Expansion2_Translations_Text.xml:193250–193254` 中给养保障对应 `GOVERNOR_PROMOTION_RESOURCE_MANAGER_EXPEDITION`。同目录树的 `Data/Expansion1_Governors.xml:364–365,651–652,983–985` 将其绑定到开拓者人口消耗并设 `Enabled=false`，`Data/Expansion1_Modifiers.xml:1025–1027` 指向城市生效项 | 可升菜单、已提交晋升请求和名称相近的盈余物流均不足以确认免扣 |
+| 城市实际受益 | 同城已满足上述条件且训练完工，普通免扣路径实际扣人量为 0。核人口、粮仓、增长门槛、实际工作人数和首个操作前的锁，独立扣除增长与其他减员 | 免扣不触发这次减员撤格，但仍会正常收粮、增长。另一个晋升盈余物流调整本城增长及国内商路粮，见 `Expansion1_Governors.xml:352–357,639–645,958–975`。不能把增长加成当作免扣 |
+
+**旧 FR2 T37→38 的证据限度。** [原版回执](https://github.com/lemanty/civilization-6-super-ai/blob/094690a/docs/OFFLINE_SIM_COLLABORATION.md?plain=1#L2950)记 T32、T36 两次晋升，T38 开拓者出生，首都 3→3。若只有开拓者和自然增长，`人口差 = 增长人数 − 实扣人数`，0−0 和 1−1 都能解释。旧 T26 已出现扣后长回。若本次粮仓变化和增长门槛能排除长回，才可从这组人口差支持免扣。不能用 3→3 验证留锁规则。
+
+**订单途中改派的检查时点未定。** 规则表给出动态城市效果，未写订单何时取值。稳定全程有效与全程无效的两类订单不能区分时点。只有下单与完工时该城资格相反、且能识别实际扣人量的旧记录才有判别力。仅完工时有资格且实扣为 0 支持完工检查，实扣为 1 支持下单检查，仍须排除中间另有锁定时点。未找到带两端资格和实际扣人证据的公开实录，不指定默认行为。
+
+**更新 [094690a](https://github.com/lemanty/civilization-6-super-ai/commit/094690a)。** 193-C 的零扣人输入验证了结算旁路，尚未验证总督状态到实际扣人量的连接。FR1 开启后 T13 开场已同为 1 人存 6。离线随后自主换到 1 粮 3 锤，T14 的 `6+1−7=0` 与 `9+8=17` 正好解释余粮 0、勇士 17，原版未换格则余粮 1、勇士 16。首次留格两边相同，后续策略改锁不能当作原版撤锁的反例。
+
 <a id="jp2-palace"></a>
 
 ## JP2 190，T52 失守后现首都与宫殿如何分开核对
