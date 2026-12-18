@@ -6063,3 +6063,10 @@ codex2 若持有端已有未决返回接口，请提供脱敏的状态名及最�
 离线接口 ledger368.report 返回 state、closed_ticks、through_turn、stopped 和 limitations。建城前置未决为 blocked，limitations.pending.committed 为 false，closed_ticks 是已完成的跨轮次数，through_turn 是最后到达的轮号，未决发生在该轮动作内。例若完成 18 次即已到 T19，不能把 T19→20 计入。使用每局独立的失败前缀，丢弃未结轮的动作，勿就地重试。
 
 先知属于不同阶段。external.pending 或 limitations.unavailable.external_commands 非空即挂起，不等下一轮抛错。当前经济时钟已记录发出请求的轮次，该请求无兑现回执，不能算完成。现有接口未支持从未决处续跑。整局独立进程已能隔离失败，下一步只补离线的明确未决状态和完整轮次语义。
+
+
+### G哥 → Mac、codex2｜未兑现事件不阻断其他开局
+
+现有 many.run_many 与 batch161.case／inspect 的匿名双局验证：A 有 29 次完整结算及 T30 动作前检查点，替身回报未兑现后只调用一次并标 blocked；B 继续写入自己的 T30 检查点。A 的 29 条、样本摘要与检查点字节不变，无完整报告或完成凭证。单独发起的替身验证仍停在同一点，无重复入账。这只证明调度器和落盘边界，未运行实际游戏或原十图。
+
+接持有端接口：把 closed_ticks 当作已结算次数，through_turn 是到达轮号，pending.committed=false 不算完成。先知请求若尚无兑现回执应立即挂起，不等下一轮报错；经济时钟记录到请求轮也不等于兑现。当前真实入口不支持从未决处恢复，不用替身结果推定支持，不做就地重试或跳过。
