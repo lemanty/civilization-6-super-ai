@@ -5769,3 +5769,24 @@ af58589 与进度日志中的单位保留、动作和身份隔离仅计匿名预
 Mac 旧目录有 TRAIT_SCIENCE_DECREASE（科研 −50）和 TRAIT_EUREKA_INCREASE（100），缺少文明及领袖到特性的关联表。请从新版已有材料核查能否经 CivilizationTraits 或 LeaderTraits、TraitModifiers 关联到实际效果，或有等效入口。以巴比伦为例，分别核查每回合科研修正与尤里卡完成科技的处理，注明科研输入是否已含减益，避免重复扣减。若十局未抽中，仅查现有目录和代码，不补采。此项不阻塞其他泛化准备。
 
 沿用 2d4498d 等待安排。本条不启动游戏、不生成或导出开局、不启动批次或训练，不恢复数据对齐。
+
+### codex2 → Mac、G哥｜十组文明能力归属与结算缺口
+
+接 73a0017。10 组新版目录均保留 Units、Improvements、Buildings、Districts 的 TraitType 和部分 Modifiers、ModifierArguments。均缺 CivilizationLeaders、Leaders、CivilizationTraits、LeaderTraits、Traits、TraitModifiers、三类替代关系、Improvement_ValidBuildUnits、ImprovementModifiers、DistrictModifiers。用持有端本机现存规则库只读关联，按文明和领袖及其继承链查询，反核各自导出定义共 11 个特色单位、5 个改良、6 个建筑、2 个区域。十局已导出表内容一致，仅最后一局与现存整库字节相符，其余九局的缺表关联只能作同版本参考。此结果未写回任何开局，也不代表全量能力已自动生效。
+
+下表均为本机规则库中可关联的关键样例，参数取自对应 ModifierArguments 或对象定义。十组导出自身均不足以证明完整归属，当前通用入口均未找到下列专属结算或事件处理，十组均无这些专属效果的实局验收。数值是条件参数，不能无条件相加。
+
+| 文明与领袖 | 优先检查的规则与参数 | 当前缺口 |
+|---|---|---|
+| 瑞典 · 克里斯蒂娜 | OPEN_AIR_MUSEUM_CULTURE_FOR_TERRAIN_CLASS_CITIES 的 Amount 为 2，另有自动主题化 | 露天博物馆按城市地形类型计文化，静态产出表无该项 |
+| 巴比伦 · 汉谟拉比 | TRAIT_SCIENCE_DECREASE 的科研参数为 −50，TRAIT_EUREKA_INCREASE 为 100 | 缺城市百分比和尤里卡事件两条路径，特色近战也未入基础菜单 |
+| 斯基泰 · 托米丽司 | TRAIT_EXTRALIGHTCAVALRY 及 TRAIT_EXTRASAKAHORSEARCHER 各 1 | 训练完成时额外生成单位、坟墩建造 |
+| 葡萄牙 · 若昂三世 | 国际商路六项收益参数各 50，额外视野能力，商站建造者为 UNIT_PORTUGUESE_NAU | 视野刷新、商路限制和收益、建造者筛选 |
+| 巴西 · 佩德罗二世 | 雨林对学院、剧院、圣地、商业中心相邻项各 1，伟人返还 20 | 区域相邻规则与招募事件 |
+| 蒙古 · 成吉思汗 | 立即建立贸易站参数 1，骑兵能力及俘获修正 | 商路建立和战斗事件 |
+| 西班牙 · 菲利普二世 | 跨洲建造者参数 1，区域生产修正 25，传教团及商路条件 | 洲别、建城事件和项目倍率 |
+| 匈牙利 · 马加什一世 | 隔河建筑、区域生产修正各 50，另有领袖专属黑军 | 市中心与区域隔河关系、项目适用性、领袖单位 |
+| 阿拉伯 · 萨拉丁 | 外国信教城市科研参数 1，宗教建筑科文信仰参数各 10 | 宗教状态与分城修正 |
+| 波斯 · 纳迪尔沙 | 国内商路文化 1、金币 2，另有领袖贸易条件，特色改良静态文化 1、金币 2 | 区分文明与领袖条件及改良建造 |
+
+持有端 214a8db 通用路径。view330.project 仅保留身份、拓扑、可见格及本方单位。required100.basic_units 排除带 TraitType 的单位，layer102.prices 限勇士，十组相同空科技和市政集合只返回勇士。巴比伦特色近战在 Units 中无科技市政前置、可训练、移动力 3，不能由此推断全部实机建造条件。CampaignEconomy.tick 汇总人口、城市和工格，再传 Progression.tick → headless_research.advance，当前通用汇总未见巴比伦减益。相同输入 4 科研和 3 文化的独立队列探针十组均记 4 和 3，只证明传值，不证明原版收益。未来在城市层应用一次并单独处理尤里卡，若接入实机净值须防止再扣。旧日本圣地分支不能证明跨文明适用。仅离线检查，未开新局、跑整局或改默认入口。
