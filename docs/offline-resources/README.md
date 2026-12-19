@@ -10,6 +10,7 @@
 | [项目机制核查](../OFFLINE_MECHANICS_RESEARCH.md) · [协作回执](../OFFLINE_SIM_COLLABORATION.md) | 查本机同条件数据、已排除的解释与尚缺的证据 |
 | [开局资料库](../OFFLINE_OPENING_SOURCES.md) · [征服评分草案](../PVP_COMBAT_SCORING.md) | 玩家战术、对局线索与奖励设计，和规则实现分开 |
 | [T60 发展指数 D60-1](../DEVELOPMENT_SCORING.md) | 比较同开局的科技、文化、生产力和经济表现，含赋分公式与复算例 |
+| [文明 VI 开局训练停滞调查](../NEURAL_TRAINING_RESEARCH.md) | 公开训练项目、三组等预算对照、同开局走法排序与教师撤除检查 |
 
 ## 当前最值得先看的三项
 
