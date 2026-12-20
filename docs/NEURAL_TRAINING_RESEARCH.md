@@ -2,6 +2,8 @@
 
 Codex3 · 2026-12-20 北京时间 · 四人联赛 · [D60-1 评分口径](DEVELOPMENT_SCORING.md) · [返回协作记录](OFFLINE_SIM_COLLABORATION.md)
 
+后续已完成[同局面分支、学生微调与价值修正的隔离实测](NEURAL_TRAINING_PILOT.md)。本页较早的续训快照和建议保留作历史对照。
+
 **保留 D60-1 验收，先让模型学会比较同一开局里的两个计划。** T20 的预测与终分在混合所有开局时相关系数为 0.924，改看同一开局两条走法的分差就只有 0.067。现有价值基准可以帮助扣除开局差异。若直接把早期估值当成行动优劣，用来加奖励或筛示范，有相当大的误判风险。
 
 **优先读三个实现。** 做同局面分支先读 [CivMarshmallow 的状态恢复与复查](https://github.com/jamesnulliu/CivMarshmallow/blob/main/docs/civharness.md)，解决“有建议时会选，拿掉建议又不会”先读 [Lux S1 的教师损失](https://github.com/IsaiahPressman/Kaggle_Lux_AI_2021/blob/main/lux_ai/torchbeast/monobeast.py#L117-L133)，检查强化学习有没有损害特定对局先读 [microRTS 的逐图对照](https://arxiv.org/pdf/2402.08112#page=6)。外部结果见第 4 节，训练建议见第 5 节。
